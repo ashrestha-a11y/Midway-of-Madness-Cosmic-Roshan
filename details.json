@@ -1,0 +1,1853 @@
+{
+  "Arcanist's Armor": {
+    "summary": "Protect your team against incoming damage.",
+    "stats": {
+      "Health": "+250",
+      "All attributes": "+5",
+      "Armor": "+5",
+      "Health regen": "+15",
+      "Magic resistance": "+30%"
+    },
+    "active": {
+      "name": "Active · Mega Shield",
+      "text": "Shield nearby allies for 425 damage and reflect 25% for 8s.",
+      "target": "No target"
+    },
+    "passive": {
+      "name": "Passive · Shield / Consecrated",
+      "text": "Nearby allies gain 5 armor and 10% magic resistance. Each defensive stack absorbs 120 damage."
+    },
+    "costs": {
+      "Cooldown": "50s",
+      "Mana": "150",
+      "Range": "1200"
+    }
+  },
+  "Ballista": {
+    "summary": "Keep enemies at a distance with ranged attacks.",
+    "stats": {
+      "Attack damage": "+65",
+      "Agility": "+15",
+      "Strength": "+10",
+      "Intelligence": "+10",
+      "Ranged attack range": "+400"
+    },
+    "passive": {
+      "name": "Passive · Certain Strike / Siege Shot",
+      "text": "Your empowered attack gains true strike, 250 magical damage and 350 extra ranged reach. Hits push enemies back 50 units and deal 65 magical damage."
+    },
+    "costs": {
+      "Cooldown": "4s"
+    }
+  },
+  "Book of the Dead": {
+    "summary": "Summon a squad to fight alongside you.",
+    "stats": {
+      "Strength": "+35",
+      "Intelligence": "+45"
+    },
+    "active": {
+      "name": "Active · Greater Demonic Summoning",
+      "text": "Call two mana-burning warriors and two archers for 65s. The archers can dispel and slow enemies.",
+      "target": "No target"
+    },
+    "costs": {
+      "Cooldown": "30s",
+      "Mana": "150"
+    }
+  },
+  "Devil's Will": {
+    "summary": "Scale your burst damage with Captain kills.",
+    "stats": {
+      "All attributes": "+11",
+      "Health": "+250",
+      "Mana": "+475",
+      "Cast range": "+210"
+    },
+    "active": {
+      "name": "Active · Energy Burst",
+      "text": "Deal 900 magical damage to one enemy before upgrades.",
+      "target": "Unit target"
+    },
+    "passive": {
+      "name": "Passive · Profane Power",
+      "text": "Finish Captains with Energy Burst to earn +100 damage and +30 range per level. Each level needs one more kill."
+    },
+    "costs": {
+      "Cooldown": "12s",
+      "Mana": "220",
+      "Range": "640"
+    }
+  },
+  "Elven Tunic": {
+    "summary": "Dodge attacks and move faster while increasing your attack speed.",
+    "stats": {
+      "Armor": "+6",
+      "Movement speed": "+30",
+      "Evasion": "+30%",
+      "Attack speed": "+60"
+    }
+  },
+  "Force Boots": {
+    "summary": "Reposition allies and extend your reach.",
+    "stats": {
+      "Movement speed": "+115",
+      "Health regen": "+30",
+      "Health": "+175",
+      "Intelligence": "+10",
+      "Mana": "+300",
+      "Mana regen": "+2.5",
+      "Cast range": "+200"
+    },
+    "active": {
+      "name": "Active · Force",
+      "text": "Push a target 750 units forward. Allies also receive a dispel.",
+      "target": "Unit target"
+    },
+    "passive": {
+      "name": "Passive · Aether",
+      "text": "Extend the cast range of spells and items by 200."
+    },
+    "costs": {
+      "Cooldown": "8s",
+      "Mana": "75",
+      "Range": "750"
+    }
+  },
+  "Giant's Ring": {
+    "summary": "Damage enemies by standing on them.",
+    "stats": {
+      "Strength": "+40",
+      "Health regen": "+5"
+    },
+    "passive": {
+      "name": "Passive · Giant's Foot",
+      "text": "Walk through units and deal your Strength as magical damage each second to enemies beneath you."
+    }
+  },
+  "Havoc Hammer": {
+    "summary": "Pull a group into melee range.",
+    "stats": {
+      "Attack damage": "+35",
+      "Strength": "+35",
+      "Area of effect": "+60"
+    },
+    "active": {
+      "name": "Active · Havoc",
+      "text": "Pull enemies within 400 units inward, dealing 195 + 1.65 × Strength damage. Slow them by 55% for 3s.",
+      "target": "No target"
+    },
+    "costs": {
+      "Cooldown": "10s"
+    }
+  },
+  "Khanda": {
+    "summary": "Turn attack damage into spell burst.",
+    "stats": {
+      "All attributes": "+6",
+      "Health regen": "+5.5",
+      "Mana regen": "+2.25",
+      "Attack damage": "+32"
+    },
+    "passive": {
+      "name": "Passive · Empower Spell",
+      "text": "Damaging single-target spells add 150 plus 60% of attack damage. The attack portion has a 30% chance to double."
+    },
+    "costs": {
+      "Cooldown": "8s"
+    }
+  },
+  "Minotaur Horn": {
+    "summary": "Close the gap and stun a priority target.",
+    "stats": {
+      "Strength": "+20",
+      "Slow resistance": "+25%",
+      "Health": "+350",
+      "Health regen": "+6",
+      "Movement speed": "+25"
+    },
+    "active": {
+      "name": "Active · Stampede",
+      "text": "Charge through enemies, stunning the target for 1.5s. Debuff immunity lasts through the charge and for 3s afterward.",
+      "target": "Unit target"
+    },
+    "costs": {
+      "Cooldown": "16s"
+    }
+  },
+  "Paladin Sword": {
+    "summary": "Recover health through both attacks and spells.",
+    "stats": {
+      "Attack damage": "+45",
+      "Strength": "+20",
+      "Slow resistance": "+30%",
+      "Health restoration": "+15%",
+      "Lifesteal": "+20%",
+      "Spell lifesteal": "+10%"
+    }
+  },
+  "Penta-Edged Sword": {
+    "summary": "Extend melee reach and slow enemies.",
+    "stats": {
+      "Attack damage": "+87",
+      "Armor": "+7",
+      "Melee attack range": "+100"
+    },
+    "passive": {
+      "name": "Passive · Maiming Strike",
+      "text": "The empowered hit deals 185% damage and reduces movement by 40% and attack speed by 60 for 3s."
+    },
+    "costs": {
+      "Cooldown": "5s"
+    }
+  },
+  "Prince's Knife": {
+    "summary": "Disable enemies with your attacks.",
+    "stats": {
+      "Health": "+200",
+      "Magic resistance": "+18%",
+      "Health regen": "+5.5",
+      "Mana regen": "+4.3",
+      "Attack damage": "+26"
+    },
+    "passive": {
+      "name": "Passive · Hex / Mage Slayer",
+      "text": "An empowered hit hexes for 1.5s or deals 200 magical damage to control-immune targets. Attacks also burn for 35 damage per second for 3s."
+    },
+    "costs": {
+      "Cooldown": "10s"
+    }
+  },
+  "Slippers of the Abyss": {
+    "summary": "Chase enemies while sustaining through attacks.",
+    "stats": {
+      "Movement speed": "+65",
+      "Melee damage": "+50",
+      "Ranged damage": "+25",
+      "Armor": "+6",
+      "Lifesteal": "+25%",
+      "Evasion": "+20%"
+    },
+    "active": {
+      "name": "Active · Aqueous Rush",
+      "text": "Phase through units with +110 attack speed for 4s. Gain 30% movement and slow resistance, halved for ranged heroes.",
+      "target": "No target"
+    },
+    "costs": {
+      "Cooldown": "8s",
+      "Mana": "20",
+      "Range": "100"
+    }
+  },
+  "Spell Prism": {
+    "summary": "Cast more often in long fights.",
+    "stats": {
+      "All attributes": "+15",
+      "Cooldown reduction": "+20%",
+      "Health regen": "+8",
+      "Mana regen": "+4"
+    },
+    "passive": {
+      "name": "Passive · Cooldown Reduction",
+      "text": "Reduce spell and item cooldowns by 20%. Stacks with Octarine Core."
+    }
+  },
+  "Telescope": {
+    "summary": "Extend the reach of nearby allies.",
+    "stats": {
+      "Mana": "+325",
+      "Mana regen": "+4",
+      "Intelligence": "+20",
+      "Agility": "+15",
+      "Strength": "+15",
+      "Cast range": "+150"
+    },
+    "passive": {
+      "name": "Passive · Prescient Aura",
+      "text": "Allies within 1,200 gain 150 cast range. Ranged allies also gain 150 attack range."
+    }
+  },
+  "Timeless Relic": {
+    "summary": "Increase spell damage and extend the debuffs you inflict.",
+    "stats": {
+      "Health": "+225",
+      "Intelligence": "+35",
+      "Spell amplification": "+15%",
+      "Debuff duration": "+15%",
+      "Mana cost reduction": "+5%"
+    }
+  },
+  "Treads of Ermacor": {
+    "summary": "Switch bonuses as the fight changes.",
+    "stats": {
+      "Movement speed": "+70",
+      "Attack speed": "+30",
+      "Other attributes": "+12",
+      "Selected attribute": "+30"
+    },
+    "active": {
+      "name": "Active · Switch Attribute",
+      "text": "Choose Strength for 275 health and 5 health regen, Agility for 8 armor and 40 attack speed, or Intelligence for 12% max mana and 5 mana regen.",
+      "target": "No target"
+    }
+  },
+  "Trickster Cloak": {
+    "summary": "Protect yourself and an ally during a retreat.",
+    "stats": {
+      "Armor": "+10",
+      "Movement speed": "+35",
+      "Magic resistance": "+25%",
+      "Health": "+225",
+      "Mana": "+225"
+    },
+    "active": {
+      "name": "Active · Glimmering Crest",
+      "text": "Grant both targets a 550 barrier, armor, attack speed and movement speed for 7s. Invisibility begins after 0.5s.",
+      "target": "Unit target"
+    },
+    "costs": {
+      "Cooldown": "16s",
+      "Mana": "150",
+      "Range": "800"
+    }
+  },
+  "Trident": {
+    "summary": "Combine damage, spell power, mobility and resistance to disables.",
+    "stats": {
+      "Strength": "+30",
+      "Agility": "+30",
+      "Intelligence": "+30",
+      "Attack damage": "+30",
+      "Status resistance": "+30%",
+      "Slow resistance": "+30%",
+      "Health restoration": "+30%",
+      "Attack speed": "+30",
+      "Movement speed": "+15%",
+      "Spell amplification": "+15%",
+      "Mana regen amp": "+30%",
+      "Cast speed": "+30%"
+    }
+  },
+  "Vermillion Robe": {
+    "summary": "Protect your team and burn nearby enemies.",
+    "stats": {
+      "Health": "+300",
+      "Health regen": "+10",
+      "Armor": "+6",
+      "Attack damage": "+60",
+      "Evasion": "+25%"
+    },
+    "active": {
+      "name": "Active · True Flame",
+      "text": "For 7s, allies block attacks based on your max health and release bursts of magical damage.",
+      "target": "No target"
+    },
+    "passive": {
+      "name": "Passive · Burn / Damage Block / Buckler Aura",
+      "text": "Burn nearby enemies for 75 damage per second. Gain a 60% chance to block 75 melee or 50 ranged damage and grant nearby allies armor."
+    },
+    "costs": {
+      "Cooldown": "30s",
+      "Mana": "75",
+      "Range": "1200"
+    }
+  },
+  "Vindicator's Axe": {
+    "summary": "Convert self-silence into increased attack damage.",
+    "stats": {
+      "Attack damage": "+60",
+      "Attack speed": "+30",
+      "Lifesteal": "+22%",
+      "Agility": "+20",
+      "Movement speed": "+9%"
+    },
+    "active": {
+      "name": "Active · Berserk",
+      "text": "Silence yourself for 6s to gain 100 attack speed, movement speed and slow resistance.",
+      "target": "No target"
+    },
+    "passive": {
+      "name": "Passive · Vengeance / Lifesteal",
+      "text": "Gain 30 damage while silenced and 20 armor while stunned. Attacks restore health."
+    },
+    "costs": {
+      "Cooldown": "16s",
+      "Mana": "25"
+    }
+  },
+  "Wand of the Brine": {
+    "summary": "Save an ally from a lethal burst.",
+    "stats": {
+      "Intelligence": "+50",
+      "Spell amplification": "+10%",
+      "Mana regen amp": "+20%"
+    },
+    "active": {
+      "name": "Active · Brinefoam",
+      "text": "Protect a friendly unit in an invulnerable bubble for 3s and restore 130 health each second.",
+      "target": "Unit target"
+    },
+    "costs": {
+      "Cooldown": "20s",
+      "Mana": "150",
+      "Range": "700"
+    }
+  },
+  "Watcher's Gaze": {
+    "summary": "Set up a physical damage burst.",
+    "stats": {
+      "Attack damage": "+80",
+      "Armor": "+8",
+      "Health regen": "+8"
+    },
+    "active": {
+      "name": "Active · Stone Gaze",
+      "text": "Petrify enemies in front of you for 4s. They take 25% more physical damage.",
+      "target": "No target"
+    },
+    "passive": {
+      "name": "Passive · Corruption / Soul Stealer",
+      "text": "Hits strip 8 armor for 7s. Affected enemy hero deaths grant 2 damage, up to 35."
+    },
+    "costs": {
+      "Cooldown": "45s",
+      "Mana": "75",
+      "Range": "100"
+    }
+  },
+  "Apex": {
+    "summary": "Specialize in your primary attribute.",
+    "stats": {
+      "Selected attribute": "+15",
+      "Other attributes": "+10"
+    },
+    "active": {
+      "name": "Active · Switch Attributes",
+      "text": "Cycle the selected attribute to change its secondary bonuses.",
+      "target": "No target"
+    },
+    "passive": {
+      "name": "Passive · Apex",
+      "text": "Gain 75 primary attribute, or 40 to all three on Universal heroes."
+    }
+  },
+  "Vambrace": {
+    "summary": "Adapt your attributes before upgrading your build.",
+    "stats": {
+      "Selected attribute": "+15",
+      "Other attributes": "+10"
+    },
+    "active": {
+      "name": "Active · Switch Attributes",
+      "text": "Switch between Strength for health, Agility for armor and attack speed, or Intelligence for mana.",
+      "target": "No target"
+    }
+  },
+  "Enchanted Quiver": {
+    "summary": "Empower a long-range opening attack.",
+    "stats": {
+      "Attack damage": "+16",
+      "Intelligence": "+12",
+      "Attack range": "+85"
+    },
+    "passive": {
+      "name": "Passive · Certain Strike",
+      "text": "Your next empowered hit cannot miss and adds 275 magical damage. Ranged heroes gain 385 extra reach for that hit."
+    },
+    "costs": {
+      "Cooldown": "4s"
+    }
+  },
+  "Fairy's Trinket": {
+    "summary": "Spend less mana while increasing spell damage.",
+    "stats": {
+      "Health": "+175",
+      "Intelligence": "+5",
+      "Spell amplification": "+5%",
+      "Mana cost reduction": "+5%"
+    }
+  },
+  "Keen Optic": {
+    "summary": "Cast from farther away and regenerate mana.",
+    "stats": {
+      "Mana regen": "+1.4",
+      "Intelligence": "+5",
+      "Cast range": "+85"
+    }
+  },
+  "Pelt of the Old Wolf": {
+    "summary": "Gain early evasion, armor and movement speed.",
+    "stats": {
+      "Armor": "+4",
+      "Movement speed": "+25",
+      "Evasion": "+16%"
+    }
+  },
+  "Quickening Charm": {
+    "summary": "Regenerate between fights and shorten cooldowns.",
+    "stats": {
+      "Cooldown reduction": "+12%",
+      "Health regen": "+7.5",
+      "Mana regen": "+2.75"
+    },
+    "passive": {
+      "name": "Passive · Cooldown Reduction",
+      "text": "Reduce cooldowns by 12%."
+    }
+  },
+  "Aghanim's Scepter": {
+    "summary": "Unlock your hero’s Scepter upgrade.",
+    "stats": {
+      "All attributes": "+10",
+      "Health": "+175",
+      "Mana": "+175"
+    },
+    "passive": {
+      "name": "Passive · Ability Upgrade",
+      "text": "Enhances or adds abilities based on the selected hero."
+    }
+  },
+  "Aghanim's Shard": {
+    "summary": "Unlock your hero’s Shard upgrade.",
+    "stats": {},
+    "passive": {
+      "name": "Passive · Ability Upgrade",
+      "text": "Grants a new ability or improves an existing one, depending on the hero."
+    }
+  },
+  "Arcane Blink": {
+    "summary": "Reposition and restore resources in a single cast.",
+    "stats": {
+      "Intelligence": "+25",
+      "Mana": "+300",
+      "Mana regen": "+1.25",
+      "Magic resistance": "+3.12%"
+    },
+    "active": {
+      "name": "Active · Arcane Blink",
+      "text": "Blink up to 1,400 units, restoring 250 health and 100 mana. Damage from an enemy hero or Roshan disables Blink for 3s. You cannot blink while rooted. Self-cast blinks toward your fountain.",
+      "target": "Point target"
+    },
+    "costs": {
+      "Cooldown": "9s",
+      "Range": "1400"
+    }
+  },
+  "Assault Cuirass": {
+    "summary": "Swing the armor advantage toward your team.",
+    "stats": {
+      "Attack speed": "+30",
+      "Armor": "+10"
+    },
+    "passive": {
+      "name": "Passive · Assault Aura",
+      "text": "Nearby allies gain 30 attack speed and 5 armor. Enemies lose 5 armor."
+    },
+    "costs": {
+      "Range": "1200"
+    }
+  },
+  "Battle Fury": {
+    "summary": "Clear groups with melee attacks.",
+    "stats": {
+      "Attack damage": "+50",
+      "Health regen": "+7.5",
+      "Mana regen": "+2.75"
+    },
+    "active": {
+      "name": "Active · Chop Tree",
+      "text": "Cut down a targeted tree.",
+      "target": "Unit target"
+    },
+    "passive": {
+      "name": "Passive · Quell / Cleave",
+      "text": "Deal extra attack damage to non-heroes. Melee hits cleave for 60% damage, or 40% against creeps."
+    },
+    "costs": {
+      "Cooldown": "3s",
+      "Range": "350"
+    }
+  },
+  "Black King Bar": {
+    "summary": "Resist disables during a critical fight.",
+    "stats": {
+      "Strength": "+10",
+      "Attack damage": "+24"
+    },
+    "active": {
+      "name": "Active · Avatar",
+      "text": "Apply a basic dispel and gain debuff immunity and 60% magic resistance. Duration decreases from 9s to 8s and then 7s.",
+      "target": "No target"
+    },
+    "costs": {
+      "Cooldown": "95s",
+      "Mana": "50"
+    }
+  },
+  "Bloodstone": {
+    "summary": "Sustain through spell damage.",
+    "stats": {
+      "Health": "+625",
+      "Mana": "+450",
+      "Intelligence": "+15",
+      "Spell lifesteal": "+20%"
+    },
+    "active": {
+      "name": "Active · Bloodpact",
+      "text": "Raise spell lifesteal to 70% for 5s.",
+      "target": "No target"
+    },
+    "passive": {
+      "name": "Passive · Spell Weakness Aura",
+      "text": "Nearby enemies take 8% more spell damage."
+    },
+    "costs": {
+      "Cooldown": "30s"
+    }
+  },
+  "Bloodthorn": {
+    "summary": "Silence an enemy and concentrate attacks.",
+    "stats": {
+      "Intelligence": "+25",
+      "Attack speed": "+70",
+      "Mana regen": "+4",
+      "Attack damage": "+20"
+    },
+    "active": {
+      "name": "Active · Soul Rend",
+      "text": "Silence for 5s. Attacks gain true strike and bonus damage. When the silence ends, 60% of damage taken is dealt again as magical damage.",
+      "target": "Unit target"
+    },
+    "costs": {
+      "Cooldown": "15s",
+      "Mana": "150",
+      "Range": "900"
+    }
+  },
+  "Boots of Bearing": {
+    "summary": "Help allies advance or disengage together.",
+    "stats": {
+      "Strength": "+8",
+      "Movement speed": "+65",
+      "Health regen": "+18"
+    },
+    "active": {
+      "name": "Active · Endurance",
+      "text": "Boost nearby allies’ attack and movement speed and briefly protect them from slows.",
+      "target": "No target"
+    },
+    "passive": {
+      "name": "Passive · Swiftness Aura",
+      "text": "Nearby allies gain 15 movement speed and 2.5 health regen."
+    },
+    "costs": {
+      "Cooldown": "30s"
+    }
+  },
+  "Butterfly": {
+    "summary": "Increase physical damage output and evade incoming attacks.",
+    "stats": {
+      "Agility": "+30",
+      "Evasion": "+30%",
+      "Attack speed": "+30",
+      "Attack damage": "+30"
+    }
+  },
+  "Caduceus": {
+    "summary": "Combine forced movement with targeted spell bonuses.",
+    "stats": {
+      "Strength": "+8",
+      "Agility": "+8",
+      "Intelligence": "+20",
+      "Health": "+175",
+      "Health regen": "+6",
+      "Mana regen": "+3"
+    },
+    "active": {
+      "name": "Active · Force",
+      "text": "Push a unit 600 units along its facing direction.",
+      "target": "Unit target"
+    },
+    "passive": {
+      "name": "Passive · Empower Spell",
+      "text": "Enemy casts add 175 damage and slow by 40% for 2s. Friendly casts heal 200 and grant 20% movement speed for 2s."
+    },
+    "costs": {
+      "Cooldown": "19s",
+      "Mana": "150",
+      "Range": "550"
+    }
+  },
+  "Crella's Crozier": {
+    "summary": "Trade physical protection for vulnerability to spells.",
+    "stats": {
+      "All attributes": "+6",
+      "Health": "+450",
+      "Mana": "+450"
+    },
+    "active": {
+      "name": "Active · Rite of Rumusque",
+      "text": "Enter ghost form for 4s. You cannot attack or take physical damage, but magic hurts more. Drain movement speed and health from enemies.",
+      "target": "No target"
+    },
+    "passive": {
+      "name": "Passive · Putrefaction Aura",
+      "text": "Steal health from nearby enemies each second."
+    },
+    "costs": {
+      "Cooldown": "20s"
+    }
+  },
+  "Daedalus": {
+    "summary": "Increase physical burst damage.",
+    "stats": {
+      "Attack damage": "+88"
+    },
+    "passive": {
+      "name": "Passive · Critical Strike",
+      "text": "Attacks have a 30% chance to deal 225% damage."
+    }
+  },
+  "Dagon 5": {
+    "summary": "Finish a weakened enemy with a level 5 burst.",
+    "stats": {
+      "All attributes": "+10",
+      "Health": "+240",
+      "Mana": "+450",
+      "Cast range": "+180"
+    },
+    "active": {
+      "name": "Active · Energy Burst",
+      "text": "Deal 800 magical damage to one target.",
+      "target": "Unit target"
+    },
+    "costs": {
+      "Cooldown": "15s",
+      "Mana": "200",
+      "Range": "640"
+    }
+  },
+  "Desolator": {
+    "summary": "Weaken enemy armor and grow stronger from kills.",
+    "stats": {
+      "Attack damage": "+55"
+    },
+    "passive": {
+      "name": "Passive · Corruption / Soul Stealer",
+      "text": "Attacks strip 6 armor for 7s. Affected enemy hero deaths grant 2 damage, up to 30."
+    }
+  },
+  "Ethereal Blade": {
+    "summary": "Protect an ally or prepare an enemy for magic damage.",
+    "stats": {
+      "Agility": "+25",
+      "Strength": "+25",
+      "Intelligence": "+25"
+    },
+    "active": {
+      "name": "Active · Ether Blast",
+      "text": "Turn the target ethereal, preventing attacks and physical damage while increasing magic vulnerability. Enemies also take damage and are slowed.",
+      "target": "Unit target"
+    },
+    "costs": {
+      "Cooldown": "20s",
+      "Mana": "100",
+      "Range": "800"
+    }
+  },
+  "Eye of Skadi": {
+    "summary": "Keep enemies from escaping or healing.",
+    "stats": {
+      "All attributes": "+32"
+    },
+    "passive": {
+      "name": "Passive · Cold Attack",
+      "text": "Attacks reduce movement and attack speed for 3s and cut health restoration by 50%."
+    }
+  },
+  "Gleipnir": {
+    "summary": "Hold multiple enemies in place.",
+    "stats": {
+      "Health": "+450",
+      "Mana": "+200",
+      "Intelligence": "+20",
+      "Area of effect": "+60"
+    },
+    "active": {
+      "name": "Active · Eternal Chains",
+      "text": "Root enemies in the target area for 2s.",
+      "target": "Point target"
+    },
+    "costs": {
+      "Cooldown": "17s",
+      "Mana": "150",
+      "Range": "1100"
+    }
+  },
+  "Guardian Greaves": {
+    "summary": "Restore your team’s resources.",
+    "stats": {
+      "Movement speed": "+55",
+      "Armor": "+5",
+      "Mana": "+150",
+      "Mana regen": "+1"
+    },
+    "active": {
+      "name": "Active · Mend",
+      "text": "Restore 325 health and 200 mana to nearby allies and dispel yourself.",
+      "target": "No target"
+    },
+    "passive": {
+      "name": "Passive · Guardian Aura",
+      "text": "Allies nearby gain 2.5 health regen and 1.5 mana regen."
+    },
+    "costs": {
+      "Cooldown": "45s"
+    }
+  },
+  "Harpoon": {
+    "summary": "Pull a target into striking distance.",
+    "stats": {
+      "Attack damage": "+25",
+      "Strength": "+30",
+      "Agility": "+15",
+      "Melee attack range": "+25",
+      "Mana regen": "+2.5"
+    },
+    "active": {
+      "name": "Active · Draw Forth",
+      "text": "Draw yourself and an enemy toward one another.",
+      "target": "Unit target"
+    },
+    "passive": {
+      "name": "Passive · Echo Strike",
+      "text": "Melee attacks can trigger a second strike and slow the victim for 1s."
+    },
+    "costs": {
+      "Cooldown": "19s",
+      "Mana": "50",
+      "Range": "700"
+    }
+  },
+  "Hurricane Pike": {
+    "summary": "Create distance and counterattack.",
+    "stats": {
+      "Intelligence": "+15",
+      "Health": "+200",
+      "Agility": "+20",
+      "Strength": "+15",
+      "Ranged attack range": "+130"
+    },
+    "active": {
+      "name": "Active · Hurricane Thrust",
+      "text": "Push a unit forward. Against enemies, push both units apart and gain up to five rapid ranged attacks against that target within 5s.",
+      "target": "Unit target"
+    },
+    "costs": {
+      "Cooldown": "19s",
+      "Mana": "150",
+      "Range": "650"
+    }
+  },
+  "Hydra's Breath": {
+    "summary": "Spread poison through multiple ranged attacks.",
+    "stats": {
+      "Strength": "+15",
+      "Agility": "+30",
+      "Attack damage": "+25",
+      "Ranged attack range": "+150"
+    },
+    "passive": {
+      "name": "Passive · Miasma / Polycephaly",
+      "text": "Hits poison enemies. Ranged attacks have a 30% chance to launch additional projectiles at up to three targets."
+    }
+  },
+  "Kaya and Sange": {
+    "summary": "Increase spell output and sustain while resisting slows.",
+    "stats": {
+      "Strength": "+16",
+      "Intelligence": "+16",
+      "Slow resistance": "+25%",
+      "Mana regen amp": "+25%",
+      "Spell amplification": "+10%",
+      "Health restoration": "+20%",
+      "Mana cost reduction": "+25%"
+    }
+  },
+  "Manta Style": {
+    "summary": "Dispel debuffs and confuse enemies with illusions.",
+    "stats": {
+      "Strength": "+10",
+      "Agility": "+26",
+      "Intelligence": "+10",
+      "Attack speed": "+15",
+      "Movement speed": "+6%"
+    },
+    "active": {
+      "name": "Active · Mirror Image",
+      "text": "Briefly disappear, apply a basic dispel and create two illusions.",
+      "target": "No target"
+    },
+    "costs": {
+      "Cooldown": "34s",
+      "Mana": "125"
+    }
+  },
+  "Mjollnir": {
+    "summary": "Spread lightning through enemy groups.",
+    "stats": {
+      "Attack damage": "+25",
+      "Attack speed": "+90"
+    },
+    "active": {
+      "name": "Active · Static Charge",
+      "text": "Shield an ally so incoming attacks can trigger lightning.",
+      "target": "Unit target"
+    },
+    "passive": {
+      "name": "Passive · Chain Lightning",
+      "text": "Attacks have a 25% chance to arc for 180 damage across up to 12 targets."
+    },
+    "costs": {
+      "Cooldown": "35s",
+      "Mana": "50",
+      "Range": "800"
+    }
+  },
+  "Monkey King Bar": {
+    "summary": "Hit evasive enemies more reliably.",
+    "stats": {
+      "Attack damage": "+55",
+      "Attack speed": "+50"
+    },
+    "passive": {
+      "name": "Passive · Pierce",
+      "text": "Attacks have an 80% chance to bypass evasion and deal 70 bonus magical damage."
+    }
+  },
+  "Moon Shard": {
+    "summary": "Trade an inventory slot for a permanent bonus.",
+    "stats": {
+      "Attack speed": "+140",
+      "Night vision": "+400"
+    },
+    "active": {
+      "name": "Use · Consume",
+      "text": "Consume the shard for a smaller permanent attack speed and night vision bonus.",
+      "target": "Unit target"
+    },
+    "passive": {
+      "name": "Passive · Shade Sight",
+      "text": "While equipped, increase night vision by 400."
+    }
+  },
+  "Octarine Core": {
+    "summary": "Shorten spell and item cooldowns while expanding your health and mana pools.",
+    "stats": {
+      "Health": "+450",
+      "Mana": "+450",
+      "Cooldown reduction": "+20%",
+      "Mana regen": "+6"
+    }
+  },
+  "Overwhelming Blink": {
+    "summary": "Initiate fights with a damaging blink.",
+    "stats": {
+      "Strength": "+25"
+    },
+    "active": {
+      "name": "Active · Overwhelming Blink",
+      "text": "Blink up to 1,200 units. Enemies near the landing point take Strength-based damage and lose movement and attack speed for 4.5s.",
+      "target": "Point target"
+    },
+    "costs": {
+      "Cooldown": "15s",
+      "Range": "1200"
+    }
+  },
+  "Parasma": {
+    "summary": "Make enemies more vulnerable to magical follow-up.",
+    "stats": {
+      "Intelligence": "+40",
+      "Attack speed": "+40",
+      "Armor": "+7",
+      "Mana regen": "+1.5",
+      "Projectile speed": "+300"
+    },
+    "passive": {
+      "name": "Passive · Witch Blade / Magic Corruption",
+      "text": "Empowered hits inflict an Intelligence-based poison and a 25% slow. Attacks reduce enemy magic resistance by 15% for 4s."
+    },
+    "costs": {
+      "Cooldown": "7s"
+    }
+  },
+  "Radiance": {
+    "summary": "Damage nearby enemies continuously.",
+    "stats": {
+      "Attack damage": "+55",
+      "Evasion": "+25%"
+    },
+    "active": {
+      "name": "Toggle · Burn",
+      "text": "Switch the burn aura on or off. It deals 60 magical damage per second around the wielder.",
+      "target": "No target"
+    }
+  },
+  "Refresher Orb": {
+    "summary": "Use a second round of abilities.",
+    "stats": {
+      "Health regen": "+14",
+      "Mana regen": "+7"
+    },
+    "active": {
+      "name": "Active · Reset Cooldowns",
+      "text": "Refresh eligible item and ability cooldowns. You still need mana for each subsequent cast.",
+      "target": "No target"
+    },
+    "costs": {
+      "Cooldown": "180s",
+      "Mana": "325"
+    }
+  },
+  "Ristul's Devotion": {
+    "summary": "Support allies who deal physical or spell damage.",
+    "stats": {
+      "Armor": "+8",
+      "Mana regen": "+1"
+    },
+    "passive": {
+      "name": "Passive · Ristul's Aura",
+      "text": "Nearby allies gain 2 armor, 1 mana regen, 20% lifesteal, 18% spell lifesteal and 18% damage."
+    },
+    "costs": {
+      "Range": "1200"
+    }
+  },
+  "Sabatons of Mordiggian": {
+    "summary": "Trade health for combat power and mobility.",
+    "stats": {
+      "Ranged move speed": "+45",
+      "Melee move speed": "+55",
+      "Attack damage": "+40",
+      "Attack speed": "+30",
+      "Armor": "+10",
+      "Health regen": "+5"
+    },
+    "active": {
+      "name": "Toggle · Mordiggian's Oath",
+      "text": "Gain 40 damage, 30 Strength and 5 armor while phasing through units. Drain 45 health per second while enabled.",
+      "target": "No target"
+    }
+  },
+  "Sange and Yasha": {
+    "summary": "Resist control effects while improving attack speed and mobility.",
+    "stats": {
+      "Strength": "+16",
+      "Agility": "+16",
+      "Status resistance": "+16%",
+      "Attack speed": "+20",
+      "Movement speed": "+10%",
+      "Health restoration": "+20%",
+      "Slow resistance": "+30%"
+    }
+  },
+  "Satanic": {
+    "summary": "Recover quickly through physical damage.",
+    "stats": {
+      "Strength": "+25",
+      "Attack damage": "+25",
+      "Lifesteal": "+25%"
+    },
+    "active": {
+      "name": "Active · Unholy Rage",
+      "text": "Dispel yourself and greatly increase lifesteal for a short time.",
+      "target": "No target"
+    },
+    "passive": {
+      "name": "Passive · Lifesteal",
+      "text": "Attacks restore health based on damage dealt."
+    },
+    "costs": {
+      "Cooldown": "40s"
+    }
+  },
+  "Shiva's Guard": {
+    "summary": "Reduce enemy attack speed around you.",
+    "stats": {
+      "Armor": "+17",
+      "Area of effect": "+60"
+    },
+    "active": {
+      "name": "Active · Arctic Blast",
+      "text": "Release an expanding wave for 225 damage and a 30% movement slow for 4s.",
+      "target": "No target"
+    },
+    "passive": {
+      "name": "Passive · Freezing Aura",
+      "text": "Nearby enemies lose 40 attack speed."
+    },
+    "costs": {
+      "Cooldown": "27s",
+      "Mana": "75"
+    }
+  },
+  "Solar Crest": {
+    "summary": "Protect a teammate from physical attacks.",
+    "stats": {
+      "Armor": "+7",
+      "Movement speed": "+25",
+      "Mana": "+200",
+      "Health": "+200"
+    },
+    "active": {
+      "name": "Active · Shine",
+      "text": "Grant a physical barrier and boost an ally’s armor, movement and attack speed.",
+      "target": "Unit target"
+    },
+    "costs": {
+      "Cooldown": "16s",
+      "Mana": "100",
+      "Range": "1000"
+    }
+  },
+  "Starforge": {
+    "summary": "Extend the impact of your disables.",
+    "stats": {
+      "Strength": "+24",
+      "Agility": "+24",
+      "Intelligence": "+40",
+      "Spell amplification": "+6%",
+      "Mana regen amp": "+20%"
+    },
+    "active": {
+      "name": "Active · Meteor Hammer",
+      "text": "Channel for 2s to call down a meteor. Its impact stuns, slows and burns enemies.",
+      "target": "Point target"
+    },
+    "passive": {
+      "name": "Passive · Celestial Flare",
+      "text": "When a disable ends, enemies burn for 60 damage per second and move 15% slower for 3s."
+    },
+    "costs": {
+      "Cooldown": "24s",
+      "Mana": "175",
+      "Range": "600"
+    }
+  },
+  "Swift Blink": {
+    "summary": "Blink into a fast attack sequence.",
+    "stats": {
+      "Agility": "+25"
+    },
+    "active": {
+      "name": "Active · Swift Blink",
+      "text": "Blink up to 1,200 units and gain 35 Agility and 40% phased movement speed for 6s.",
+      "target": "Point target"
+    },
+    "costs": {
+      "Cooldown": "15s",
+      "Range": "1200"
+    }
+  },
+  "Wind Waker": {
+    "summary": "Lift a unit out of combat temporarily.",
+    "stats": {
+      "Movement speed": "+25",
+      "Mana regen": "+3",
+      "Intelligence": "+35"
+    },
+    "active": {
+      "name": "Active · Cyclone",
+      "text": "Cyclone an ally, enemy or yourself. You can move while suspended by your own cyclone.",
+      "target": "Unit target"
+    },
+    "costs": {
+      "Cooldown": "19s",
+      "Mana": "175",
+      "Range": "550"
+    }
+  },
+  "Yasha and Kaya": {
+    "summary": "Cast faster and improve both spell damage and mobility.",
+    "stats": {
+      "Agility": "+16",
+      "Intelligence": "+16",
+      "Attack speed": "+20",
+      "Mana regen amp": "+25%",
+      "Movement speed": "+10%",
+      "Spell amplification": "+10%",
+      "Cast speed": "+25%"
+    }
+  },
+  "Aether Lens": {
+    "summary": "Extend cast range and increase mana sustain.",
+    "stats": {
+      "Mana": "+300",
+      "Mana regen": "+2.5",
+      "Cast range": "+200"
+    }
+  },
+  "Arcane Boots": {
+    "summary": "Refill mana for the team.",
+    "stats": {
+      "Movement speed": "+50",
+      "Mana regen": "+0.25",
+      "Mana": "+150"
+    },
+    "active": {
+      "name": "Active · Replenish",
+      "text": "Restore 150 mana to allies within 1,200 units.",
+      "target": "No target"
+    },
+    "passive": {
+      "name": "Passive · Basilius Aura",
+      "text": "Nearby allies regenerate mana faster."
+    },
+    "costs": {
+      "Cooldown": "50s"
+    }
+  },
+  "Armlet of Mordiggian": {
+    "summary": "Exchange health for fighting strength.",
+    "stats": {
+      "Attack damage": "+15",
+      "Attack speed": "+25",
+      "Armor": "+6",
+      "Health regen": "+5"
+    },
+    "active": {
+      "name": "Toggle · Unholy Strength",
+      "text": "Activate to gain damage, Strength and armor at the cost of continuous health drain.",
+      "target": "No target"
+    }
+  },
+  "Blink Dagger": {
+    "summary": "Cross terrain instantly.",
+    "stats": {},
+    "active": {
+      "name": "Active · Blink",
+      "text": "Blink up to 1,200 units. Taking damage from a hero or Roshan disables the item for 3s.",
+      "target": "Point target"
+    },
+    "costs": {
+      "Cooldown": "15s",
+      "Range": "1200"
+    }
+  },
+  "Bracer": {
+    "summary": "Boost early health and Strength.",
+    "stats": {
+      "Strength": "+5",
+      "Agility": "+2",
+      "Intelligence": "+2",
+      "Health regen": "+0.75",
+      "Health": "+50"
+    }
+  },
+  "Consecrated Wraps": {
+    "summary": "Build a protective barrier over time.",
+    "stats": {
+      "Magic resistance": "+12%",
+      "All attributes": "+5",
+      "Health": "+250"
+    },
+    "passive": {
+      "name": "Passive · Hallowed",
+      "text": "Store up to three charges worth 120 barrier each. New charges grant 15% movement speed for 5s."
+    }
+  },
+  "Crimson Guard": {
+    "summary": "Block incoming attacks for the team.",
+    "stats": {
+      "Health": "+250",
+      "Health regen": "+9",
+      "Armor": "+5"
+    },
+    "active": {
+      "name": "Active · Guard",
+      "text": "Give nearby allies a damage block buff that scales with your maximum health.",
+      "target": "No target"
+    },
+    "passive": {
+      "name": "Passive · Damage Block / Buckler Aura",
+      "text": "Gain a 60% chance to block 75 melee or 50 ranged damage and grant nearby allies armor."
+    },
+    "costs": {
+      "Cooldown": "40s",
+      "Mana": "75",
+      "Range": "1200"
+    }
+  },
+  "Crystalys": {
+    "summary": "Add critical hits to your attacks.",
+    "stats": {
+      "Attack damage": "+32"
+    },
+    "passive": {
+      "name": "Passive · Critical Strike",
+      "text": "Each attack has a 30% chance to deal 160% damage."
+    }
+  },
+  "Dagon": {
+    "summary": "Deliver a level 1 single-target burst.",
+    "stats": {
+      "All attributes": "+6",
+      "Health": "+200",
+      "Mana": "+350",
+      "Cast range": "+60"
+    },
+    "active": {
+      "name": "Active · Energy Burst",
+      "text": "Deal 400 magical damage.",
+      "target": "Unit target"
+    },
+    "costs": {
+      "Cooldown": "27s",
+      "Mana": "120",
+      "Range": "640"
+    }
+  },
+  "Dagon 2": {
+    "summary": "Deliver a level 2 single-target burst.",
+    "stats": {
+      "All attributes": "+7",
+      "Health": "+210",
+      "Mana": "+375",
+      "Cast range": "+90"
+    },
+    "active": {
+      "name": "Active · Energy Burst",
+      "text": "Deal 500 magical damage.",
+      "target": "Unit target"
+    },
+    "costs": {
+      "Cooldown": "24s",
+      "Mana": "140",
+      "Range": "640"
+    }
+  },
+  "Dagon 3": {
+    "summary": "Deliver a level 3 single-target burst.",
+    "stats": {
+      "All attributes": "+8",
+      "Health": "+220",
+      "Mana": "+400",
+      "Cast range": "+120"
+    },
+    "active": {
+      "name": "Active · Energy Burst",
+      "text": "Deal 600 magical damage.",
+      "target": "Unit target"
+    },
+    "costs": {
+      "Cooldown": "21s",
+      "Mana": "160",
+      "Range": "640"
+    }
+  },
+  "Dagon 4": {
+    "summary": "Deliver a level 4 single-target burst.",
+    "stats": {
+      "All attributes": "+9",
+      "Health": "+230",
+      "Mana": "+425",
+      "Cast range": "+150"
+    },
+    "active": {
+      "name": "Active · Energy Burst",
+      "text": "Deal 700 magical damage.",
+      "target": "Unit target"
+    },
+    "costs": {
+      "Cooldown": "18s",
+      "Mana": "180",
+      "Range": "640"
+    }
+  },
+  "Dragon Lance": {
+    "summary": "Increase attack range and improve Agility.",
+    "stats": {
+      "Agility": "+15",
+      "Strength": "+10",
+      "Ranged attack range": "+130",
+      "Melee attack range": "+25"
+    }
+  },
+  "Echo Sabre": {
+    "summary": "Land consecutive melee hits.",
+    "stats": {
+      "Attack damage": "+20",
+      "Strength": "+15",
+      "Mana regen": "+1.75"
+    },
+    "passive": {
+      "name": "Passive · Echo Strike",
+      "text": "Periodically strike twice and slow your target for 0.8s."
+    },
+    "costs": {
+      "Cooldown": "5s"
+    }
+  },
+  "Eul's Scepter of Divinity": {
+    "summary": "Interrupt an enemy or protect yourself.",
+    "stats": {
+      "Intelligence": "+10",
+      "Mana regen": "+2.5",
+      "Movement speed": "+20"
+    },
+    "active": {
+      "name": "Active · Cyclone",
+      "text": "Lift a target into a cyclone, temporarily making them invulnerable. Can be used on yourself.",
+      "target": "Unit target"
+    },
+    "costs": {
+      "Cooldown": "23s",
+      "Mana": "175",
+      "Range": "550"
+    }
+  },
+  "Falcon Blade": {
+    "summary": "Combine early health, damage and mana regeneration.",
+    "stats": {
+      "Health": "+200",
+      "Mana regen": "+1.8",
+      "Attack damage": "+14"
+    }
+  },
+  "Force Staff": {
+    "summary": "Move a unit out of danger or into combat.",
+    "stats": {
+      "Intelligence": "+10",
+      "Health": "+175"
+    },
+    "active": {
+      "name": "Active · Force",
+      "text": "Push a target forward in the direction it faces.",
+      "target": "Unit target"
+    },
+    "costs": {
+      "Cooldown": "19s",
+      "Mana": "150",
+      "Range": "550"
+    }
+  },
+  "Glimmer Cape": {
+    "summary": "Hide an ally and absorb spell damage.",
+    "stats": {
+      "Magic resistance": "+20%"
+    },
+    "active": {
+      "name": "Active · Glimmer",
+      "text": "Grant temporary invisibility and a magic barrier after a short delay.",
+      "target": "Unit target"
+    },
+    "costs": {
+      "Cooldown": "15s",
+      "Mana": "125",
+      "Range": "600"
+    }
+  },
+  "Kaya": {
+    "summary": "Improve spell damage and mana regeneration.",
+    "stats": {
+      "Intelligence": "+16",
+      "Spell amplification": "+6%",
+      "Mana regen amp": "+20%"
+    }
+  },
+  "Maelstrom": {
+    "summary": "Clear groups with bouncing lightning.",
+    "stats": {
+      "Attack damage": "+25",
+      "Attack speed": "+25"
+    },
+    "passive": {
+      "name": "Passive · Chain Lightning",
+      "text": "Attacks have a 25% chance to deal 110 magical damage to up to four targets."
+    }
+  },
+  "Mage Slayer": {
+    "summary": "Reduce an enemy caster’s damage.",
+    "stats": {
+      "Magic resistance": "+18%",
+      "Health regen": "+5.5",
+      "Mana regen": "+2.5",
+      "Attack damage": "+12"
+    },
+    "passive": {
+      "name": "Passive · Mage Slayer",
+      "text": "Attacks lower spell damage by 40% and deal 35 magical damage per second for 3s."
+    }
+  },
+  "Mask of Madness": {
+    "summary": "Trade spell access for rapid attacks.",
+    "stats": {
+      "Attack damage": "+15",
+      "Attack speed": "+10",
+      "Lifesteal": "+22%"
+    },
+    "active": {
+      "name": "Active · Berserk",
+      "text": "Silence yourself to increase attack and movement speed at the cost of armor.",
+      "target": "No target"
+    },
+    "passive": {
+      "name": "Passive · Lifesteal",
+      "text": "Restore health from physical attacks."
+    },
+    "costs": {
+      "Cooldown": "16s",
+      "Mana": "25"
+    }
+  },
+  "Mekansm": {
+    "summary": "Heal allies clustered around you.",
+    "stats": {
+      "Armor": "+5"
+    },
+    "active": {
+      "name": "Active · Restore",
+      "text": "Restore 250 health to allies within 1,200 units.",
+      "target": "No target"
+    },
+    "passive": {
+      "name": "Passive · Mekansm Aura",
+      "text": "Allies nearby gain 2.5 health regen."
+    },
+    "costs": {
+      "Cooldown": "50s",
+      "Mana": "100",
+      "Range": "1200"
+    }
+  },
+  "Meteor Hammer": {
+    "summary": "Punish enemies who stay in one area.",
+    "stats": {
+      "Strength": "+6",
+      "Agility": "+6",
+      "Intelligence": "+22",
+      "Spell amplification": "+6%",
+      "Mana regen amp": "+20%"
+    },
+    "active": {
+      "name": "Active · Meteor Hammer",
+      "text": "Channel to call down a meteor that stuns on impact and burns targets over time.",
+      "target": "Point target"
+    },
+    "costs": {
+      "Cooldown": "24s",
+      "Mana": "75",
+      "Range": "600"
+    }
+  },
+  "Necronomicon": {
+    "summary": "Summon level 1 helpers.",
+    "stats": {
+      "Strength": "+6",
+      "Intelligence": "+15"
+    },
+    "active": {
+      "name": "Active · Demonic Summoning",
+      "text": "Call a warrior and archer with 800 health each for 60s. The warrior burns mana.",
+      "target": "No target"
+    },
+    "costs": {
+      "Cooldown": "80s",
+      "Mana": "150"
+    }
+  },
+  "Necronomicon 2": {
+    "summary": "Summon level 2 helpers.",
+    "stats": {
+      "Strength": "+12",
+      "Intelligence": "+20"
+    },
+    "active": {
+      "name": "Active · Demonic Summoning",
+      "text": "Call a warrior and archer with 1,200 health each for 60s. The warrior burns mana.",
+      "target": "No target"
+    },
+    "costs": {
+      "Cooldown": "80s",
+      "Mana": "150"
+    }
+  },
+  "Necronomicon 3": {
+    "summary": "Summon level 3 helpers.",
+    "stats": {
+      "Strength": "+18",
+      "Intelligence": "+25"
+    },
+    "active": {
+      "name": "Active · Demonic Summoning",
+      "text": "Call a warrior and archer with 1,600 health each for 60s. The warrior burns mana.",
+      "target": "No target"
+    },
+    "costs": {
+      "Cooldown": "80s",
+      "Mana": "150"
+    }
+  },
+  "Null Talisman": {
+    "summary": "Increase Intelligence and early mana sustain.",
+    "stats": {
+      "Intelligence": "+5",
+      "Strength": "+2",
+      "Agility": "+2",
+      "Mana": "+60",
+      "Mana regen": "+1"
+    }
+  },
+  "Orchid Malevolence": {
+    "summary": "Stop an enemy from casting spells.",
+    "stats": {
+      "Attack speed": "+35",
+      "Attack damage": "+20",
+      "Mana regen": "+2.5",
+      "Intelligence": "+12"
+    },
+    "active": {
+      "name": "Active · Soul Burn",
+      "text": "Silence a target for 5s, then deal 30% of damage taken during the silence as extra magical damage.",
+      "target": "Unit target"
+    },
+    "costs": {
+      "Cooldown": "18s",
+      "Mana": "125",
+      "Range": "900"
+    }
+  },
+  "Phase Boots": {
+    "summary": "Move through units during a chase.",
+    "stats": {
+      "Ranged move speed": "+45",
+      "Melee move speed": "+55",
+      "Attack damage": "+15",
+      "Armor": "+4"
+    },
+    "active": {
+      "name": "Active · Phase",
+      "text": "Temporarily gain movement speed, faster turning and unobstructed movement through units.",
+      "target": "No target"
+    },
+    "costs": {
+      "Cooldown": "8s"
+    }
+  },
+  "Phylactery": {
+    "summary": "Add damage and a slow to targeted spells.",
+    "stats": {
+      "All attributes": "+6",
+      "Health regen": "+5.5",
+      "Mana regen": "+2.25"
+    },
+    "passive": {
+      "name": "Passive · Empower Spell",
+      "text": "A targeted spell can deal 130 extra damage and slow by 40% for 2s."
+    },
+    "costs": {
+      "Cooldown": "8s"
+    }
+  },
+  "Pipe of Insight": {
+    "summary": "Shield nearby allies from magic.",
+    "stats": {
+      "Health regen": "+14",
+      "Magic resistance": "+20%"
+    },
+    "active": {
+      "name": "Active · Barrier",
+      "text": "Give nearby allies a barrier against magical damage.",
+      "target": "No target"
+    },
+    "passive": {
+      "name": "Passive · Insight Aura",
+      "text": "Allies within 1,200 gain 8% magic resistance."
+    },
+    "costs": {
+      "Cooldown": "50s",
+      "Mana": "150",
+      "Range": "1200"
+    }
+  },
+  "Power Treads": {
+    "summary": "Switch attributes for different situations.",
+    "stats": {
+      "Ranged move speed": "+45",
+      "Melee move speed": "+55",
+      "Selected attribute": "+10",
+      "Attack speed": "+25"
+    },
+    "active": {
+      "name": "Active · Switch Attribute",
+      "text": "Cycle between 10 Strength, Agility or Intelligence.",
+      "target": "No target"
+    }
+  },
+  "Rod of Atos": {
+    "summary": "Prevent a target from moving.",
+    "stats": {
+      "Intelligence": "+15",
+      "Health": "+275"
+    },
+    "active": {
+      "name": "Active · Cripple",
+      "text": "Fire a projectile that roots the enemy on impact.",
+      "target": "Unit target"
+    },
+    "costs": {
+      "Cooldown": "18s",
+      "Mana": "100",
+      "Range": "1100"
+    }
+  },
+  "Sange": {
+    "summary": "Resist slows and improve health recovery.",
+    "stats": {
+      "Strength": "+16",
+      "Slow resistance": "+25%",
+      "Health restoration": "+16%"
+    }
+  },
+  "Soul Ring": {
+    "summary": "Trade health for temporary mana.",
+    "stats": {
+      "Strength": "+6",
+      "Armor": "+2"
+    },
+    "active": {
+      "name": "Active · Sacrifice",
+      "text": "Gain 170 mana for 10s by sacrificing health. Excess mana forms a temporary reserve.",
+      "target": "No target"
+    },
+    "costs": {
+      "Cooldown": "30s",
+      "Health": "170"
+    }
+  },
+  "Tranquil Boots": {
+    "summary": "Recover health between fights.",
+    "stats": {
+      "Movement speed": "+65",
+      "Health regen": "+14"
+    },
+    "passive": {
+      "name": "Passive · Respite",
+      "text": "Attacking a hero or being attacked reduces the boots to 40 movement speed and 2 health regen for 13s."
+    },
+    "costs": {
+      "Cooldown": "13s"
+    }
+  },
+  "Tranquil Boots (Midway)": {
+    "summary": "Heal an ally over time.",
+    "stats": {
+      "Movement speed": "+65",
+      "Health regen": "+6"
+    },
+    "active": {
+      "name": "Active · Rejuvenate",
+      "text": "Restore 400 health to a target over 8s.",
+      "target": "Unit target"
+    },
+    "passive": {
+      "name": "Passive · Tranquility",
+      "text": "Maintain movement and health regeneration bonuses."
+    },
+    "costs": {
+      "Cooldown": "30s",
+      "Range": "650"
+    }
+  },
+  "Vanguard": {
+    "summary": "Reduce damage from repeated attacks.",
+    "stats": {
+      "Health": "+250",
+      "Health regen": "+4.5"
+    },
+    "passive": {
+      "name": "Passive · Damage Block",
+      "text": "Each incoming attack has a 60% chance to block 50 damage for melee wielders or 25 for ranged wielders."
+    }
+  },
+  "Veil of Discord": {
+    "summary": "Amplify your team’s spell damage.",
+    "stats": {
+      "Health": "+175",
+      "Intelligence": "+10",
+      "Spell lifesteal": "+18%"
+    },
+    "active": {
+      "name": "Active · Spell Weakness",
+      "text": "Enemies in the area take 8% more spell damage for 16s. Can be cast while channeling.",
+      "target": "No target"
+    },
+    "costs": {
+      "Cooldown": "16s",
+      "Mana": "25",
+      "Range": "900"
+    }
+  },
+  "Vladmir's Offering": {
+    "summary": "Strengthen nearby physical attackers.",
+    "stats": {
+      "Armor": "+2",
+      "Mana regen": "+0.75"
+    },
+    "passive": {
+      "name": "Passive · Vladmir's Aura",
+      "text": "Grant nearby allies armor, 20% lifesteal and an 18% damage bonus."
+    },
+    "costs": {
+      "Range": "1200"
+    }
+  },
+  "Witch Blade": {
+    "summary": "Convert Intelligence into poison damage.",
+    "stats": {
+      "Attack speed": "+40",
+      "Intelligence": "+12",
+      "Mana regen": "+1.5",
+      "Armor": "+5",
+      "Projectile speed": "+300"
+    },
+    "passive": {
+      "name": "Passive · Witch Blade",
+      "text": "An empowered attack slows by 25% and deals Intelligence-based damage for 4s."
+    },
+    "costs": {
+      "Cooldown": "9s"
+    }
+  },
+  "Wraith Band": {
+    "summary": "Improve early attack speed, Agility and armor.",
+    "stats": {
+      "Agility": "+5",
+      "Strength": "+2",
+      "Intelligence": "+2",
+      "Attack speed": "+10",
+      "Armor": "+1.75"
+    }
+  },
+  "Yasha": {
+    "summary": "Increase attack speed and movement speed.",
+    "stats": {
+      "Agility": "+16",
+      "Attack speed": "+15",
+      "Movement speed": "+6%"
+    }
+  },
+  "Unwavering Condition": {
+    "summary": "Trade maximum health potential for strong resistances.",
+    "stats": {
+      "Magic resistance": "+40%",
+      "Status resistance": "+30%",
+      "All attributes": "+10"
+    },
+    "passive": {
+      "name": "Passive · Unwavering",
+      "text": "Maximum health is capped at 1,800."
+    }
+  }
+}

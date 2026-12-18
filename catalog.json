@@ -1,0 +1,1547 @@
+{
+  "heroes": [
+    "Bex & Bogg",
+    "Crystal Maiden",
+    "Dark Seer",
+    "Gyrocopter",
+    "Hoodwink",
+    "Kunkka",
+    "Legion Commander",
+    "Lina",
+    "Timbersaw",
+    "Axe",
+    "Kez",
+    "Largo",
+    "Marci",
+    "Mirana",
+    "Muerta",
+    "Snapfire",
+    "Sniper",
+    "Techies",
+    "Troll Warlord",
+    "Venomancer",
+    "Void Spirit",
+    "Arc Warden",
+    "Dawnbreaker",
+    "Dazzle",
+    "Invoker",
+    "Keeper of the Light",
+    "Mars",
+    "Oracle",
+    "Spirit Breaker",
+    "Ursa",
+    "Windranger"
+  ],
+  "data": [
+    {
+      "name": "Arcanist's Armor",
+      "r": "Consecrated Wraps + Pipe of Insight + Buckler + Scroll 1500",
+      "p": 8250,
+      "icon": "force_field",
+      "kind": "Final",
+      "direct": [
+        "Axe",
+        "Bex & Bogg",
+        "Crystal Maiden",
+        "Dark Seer",
+        "Dawnbreaker",
+        "Dazzle",
+        "Keeper of the Light",
+        "Largo",
+        "Legion Commander",
+        "Marci",
+        "Mars",
+        "Oracle",
+        "Timbersaw",
+        "Spirit Breaker",
+        "Techies"
+      ],
+      "auto": []
+    },
+    {
+      "name": "Ballista",
+      "r": "Enchanted Quiver + Dragon Lance + Scroll 1800",
+      "p": 6500,
+      "icon": "ballista",
+      "kind": "Final",
+      "direct": [
+        "Arc Warden",
+        "Gyrocopter",
+        "Hoodwink",
+        "Invoker",
+        "Lina",
+        "Mirana",
+        "Muerta",
+        "Snapfire",
+        "Sniper",
+        "Troll Warlord",
+        "Venomancer",
+        "Windranger"
+      ],
+      "auto": []
+    },
+    {
+      "name": "Book of the Dead",
+      "r": "Necronomicon 3 + Scroll 1250",
+      "p": 6450,
+      "icon": "demonicon",
+      "kind": "Final",
+      "direct": [
+        "Arc Warden",
+        "Bex & Bogg",
+        "Crystal Maiden",
+        "Dark Seer",
+        "Dazzle",
+        "Hoodwink",
+        "Invoker",
+        "Keeper of the Light",
+        "Largo",
+        "Lina",
+        "Muerta",
+        "Oracle",
+        "Timbersaw",
+        "Snapfire",
+        "Techies",
+        "Venomancer",
+        "Void Spirit"
+      ],
+      "auto": []
+    },
+    {
+      "name": "Devil's Will",
+      "r": "Dagon 5 + Scroll 1100",
+      "p": 8500,
+      "icon": "devils_will",
+      "kind": "Final",
+      "direct": [
+        "Bex & Bogg",
+        "Crystal Maiden",
+        "Invoker",
+        "Keeper of the Light",
+        "Lina",
+        "Oracle",
+        "Timbersaw",
+        "Techies",
+        "Void Spirit"
+      ],
+      "auto": []
+    },
+    {
+      "name": "Elven Tunic",
+      "r": "Pelt of the Old Wolf + Hyperstone + Talisman of Evasion + Scroll 500",
+      "p": 5500,
+      "icon": "elven_tunic",
+      "kind": "Final",
+      "direct": [
+        "Axe",
+        "Dawnbreaker",
+        "Gyrocopter",
+        "Kez",
+        "Legion Commander",
+        "Lina",
+        "Marci",
+        "Mars",
+        "Mirana",
+        "Sniper",
+        "Spirit Breaker",
+        "Troll Warlord",
+        "Ursa",
+        "Void Spirit",
+        "Windranger"
+      ],
+      "auto": []
+    },
+    {
+      "name": "Force Boots",
+      "r": "Boots of Speed + Force Staff + Aether Lens",
+      "p": 4800,
+      "icon": "force_boots",
+      "kind": "Final",
+      "direct": [
+        "Arc Warden",
+        "Bex & Bogg",
+        "Crystal Maiden",
+        "Dark Seer",
+        "Dazzle",
+        "Hoodwink",
+        "Invoker",
+        "Keeper of the Light",
+        "Largo",
+        "Lina",
+        "Mirana",
+        "Oracle",
+        "Timbersaw",
+        "Snapfire",
+        "Techies",
+        "Venomancer"
+      ],
+      "auto": [
+        "Axe",
+        "Dawnbreaker",
+        "Gyrocopter",
+        "Kez",
+        "Kunkka",
+        "Legion Commander",
+        "Marci",
+        "Mars",
+        "Muerta",
+        "Sniper",
+        "Spirit Breaker",
+        "Troll Warlord",
+        "Ursa",
+        "Void Spirit",
+        "Windranger"
+      ]
+    },
+    {
+      "name": "Giant's Ring",
+      "r": "Ring of Health + Reaver + Ogre Axe + Scroll 1200",
+      "p": 5700,
+      "icon": "giants_ring",
+      "kind": "Final",
+      "direct": [
+        "Axe",
+        "Dark Seer",
+        "Dawnbreaker",
+        "Kunkka",
+        "Largo",
+        "Legion Commander",
+        "Marci",
+        "Mars",
+        "Timbersaw",
+        "Snapfire",
+        "Spirit Breaker",
+        "Techies",
+        "Troll Warlord",
+        "Ursa",
+        "Venomancer"
+      ],
+      "auto": []
+    },
+    {
+      "name": "Havoc Hammer",
+      "r": "Reaver + Chasm Stone + Mithril Hammer",
+      "p": 5300,
+      "icon": "havoc_hammer",
+      "kind": "Final",
+      "direct": [
+        "Axe",
+        "Bex & Bogg",
+        "Dark Seer",
+        "Dawnbreaker",
+        "Kunkka",
+        "Largo",
+        "Legion Commander",
+        "Mars",
+        "Timbersaw",
+        "Snapfire",
+        "Spirit Breaker",
+        "Techies"
+      ],
+      "auto": [
+        "Arc Warden",
+        "Crystal Maiden",
+        "Gyrocopter",
+        "Hoodwink",
+        "Invoker",
+        "Keeper of the Light",
+        "Lina",
+        "Oracle",
+        "Venomancer",
+        "Void Spirit"
+      ]
+    },
+    {
+      "name": "Khanda",
+      "r": "Phylactery + Crystalys",
+      "p": 4600,
+      "icon": "angels_demise",
+      "kind": "Final",
+      "direct": [
+        "Arc Warden",
+        "Hoodwink",
+        "Largo",
+        "Lina",
+        "Oracle",
+        "Sniper"
+      ],
+      "auto": [
+        "Dazzle",
+        "Muerta",
+        "Snapfire"
+      ]
+    },
+    {
+      "name": "Minotaur Horn",
+      "r": "Sange + Vanguard + Wind Lace",
+      "p": 3925,
+      "icon": "minotaur_horn",
+      "kind": "Final",
+      "direct": [
+        "Axe",
+        "Dark Seer",
+        "Dawnbreaker",
+        "Kunkka",
+        "Legion Commander",
+        "Marci",
+        "Mars",
+        "Timbersaw",
+        "Spirit Breaker"
+      ],
+      "auto": [
+        "Arc Warden",
+        "Bex & Bogg",
+        "Crystal Maiden",
+        "Dazzle",
+        "Gyrocopter",
+        "Invoker",
+        "Keeper of the Light",
+        "Kez",
+        "Largo",
+        "Lina",
+        "Mirana",
+        "Muerta",
+        "Oracle",
+        "Snapfire",
+        "Sniper",
+        "Techies",
+        "Troll Warlord",
+        "Ursa",
+        "Venomancer",
+        "Void Spirit",
+        "Windranger"
+      ]
+    },
+    {
+      "name": "Paladin Sword",
+      "r": "Sange + Vampire Fangs + Scroll 1000",
+      "p": 4850,
+      "icon": "paladin_sword",
+      "kind": "Final",
+      "direct": [
+        "Arc Warden",
+        "Axe",
+        "Bex & Bogg",
+        "Crystal Maiden",
+        "Dark Seer",
+        "Dawnbreaker",
+        "Gyrocopter",
+        "Invoker",
+        "Keeper of the Light",
+        "Kez",
+        "Kunkka",
+        "Largo",
+        "Legion Commander",
+        "Lina",
+        "Marci",
+        "Mars",
+        "Mirana",
+        "Muerta",
+        "Oracle",
+        "Timbersaw",
+        "Snapfire",
+        "Sniper",
+        "Spirit Breaker",
+        "Troll Warlord",
+        "Ursa",
+        "Venomancer",
+        "Void Spirit",
+        "Windranger"
+      ],
+      "auto": []
+    },
+    {
+      "name": "Penta-Edged Sword",
+      "r": "Broom Handle + Broadsword + Sacred Relic + Scroll 1500",
+      "p": 6500,
+      "icon": "penta_edged_sword",
+      "kind": "Final",
+      "direct": [
+        "Axe",
+        "Dawnbreaker",
+        "Kez",
+        "Kunkka",
+        "Legion Commander",
+        "Marci",
+        "Mars",
+        "Troll Warlord",
+        "Ursa"
+      ],
+      "auto": []
+    },
+    {
+      "name": "Prince's Knife",
+      "r": "Falcon Blade + Mage Slayer + Scroll 750",
+      "p": 4975,
+      "icon": "princes_knife",
+      "kind": "Final",
+      "direct": [
+        "Arc Warden",
+        "Gyrocopter",
+        "Hoodwink",
+        "Kez",
+        "Marci",
+        "Muerta",
+        "Spirit Breaker",
+        "Troll Warlord",
+        "Ursa",
+        "Venomancer",
+        "Void Spirit",
+        "Windranger"
+      ],
+      "auto": []
+    },
+    {
+      "name": "Slippers of the Abyss",
+      "r": "Phase Boots + Mask of Madness + Talisman of Evasion + Scroll 1150",
+      "p": 5700,
+      "icon": "slippers_of_the_abyss",
+      "kind": "Final",
+      "direct": [
+        "Gyrocopter",
+        "Kez",
+        "Kunkka",
+        "Legion Commander",
+        "Lina",
+        "Marci",
+        "Mirana",
+        "Muerta",
+        "Snapfire",
+        "Sniper",
+        "Spirit Breaker",
+        "Troll Warlord",
+        "Ursa",
+        "Venomancer",
+        "Void Spirit"
+      ],
+      "auto": []
+    },
+    {
+      "name": "Spell Prism",
+      "r": "Quickening Charm + Ultimate Orb + Scroll 600",
+      "p": 5400,
+      "icon": "spell_prism",
+      "kind": "Final",
+      "direct": [
+        "Bex & Bogg",
+        "Crystal Maiden",
+        "Dark Seer",
+        "Gyrocopter",
+        "Hoodwink",
+        "Kunkka",
+        "Legion Commander",
+        "Lina",
+        "Timbersaw",
+        "Axe",
+        "Kez",
+        "Largo",
+        "Marci",
+        "Mirana",
+        "Muerta",
+        "Snapfire",
+        "Sniper",
+        "Techies",
+        "Troll Warlord",
+        "Venomancer",
+        "Void Spirit",
+        "Arc Warden",
+        "Dawnbreaker",
+        "Dazzle",
+        "Invoker",
+        "Keeper of the Light",
+        "Mars",
+        "Oracle",
+        "Spirit Breaker",
+        "Ursa",
+        "Windranger"
+      ],
+      "auto": []
+    },
+    {
+      "name": "Telescope",
+      "r": "Keen Optic + Aether Lens + Ultimate Orb",
+      "p": 5500,
+      "icon": "spy_gadget",
+      "kind": "Final",
+      "direct": [
+        "Crystal Maiden",
+        "Dazzle",
+        "Hoodwink",
+        "Invoker",
+        "Keeper of the Light",
+        "Largo",
+        "Lina",
+        "Muerta",
+        "Oracle",
+        "Snapfire",
+        "Sniper",
+        "Techies",
+        "Venomancer"
+      ],
+      "auto": []
+    },
+    {
+      "name": "Timeless Relic",
+      "r": "Fairy's Trinket + Mystic Staff + Scroll 1000",
+      "p": 4650,
+      "icon": "timeless_relic",
+      "kind": "Final",
+      "direct": [
+        "Arc Warden",
+        "Axe",
+        "Bex & Bogg",
+        "Crystal Maiden",
+        "Dark Seer",
+        "Dawnbreaker",
+        "Dazzle",
+        "Gyrocopter",
+        "Hoodwink",
+        "Invoker",
+        "Keeper of the Light",
+        "Kunkka",
+        "Largo",
+        "Lina",
+        "Mars",
+        "Mirana",
+        "Muerta",
+        "Oracle",
+        "Timbersaw",
+        "Snapfire",
+        "Sniper",
+        "Spirit Breaker",
+        "Techies",
+        "Venomancer",
+        "Void Spirit"
+      ],
+      "auto": []
+    },
+    {
+      "name": "Treads of Ermacor",
+      "r": "Power Treads + Vambrace + Scroll 2000",
+      "p": 5400,
+      "icon": "treads_of_ermacor",
+      "kind": "Final",
+      "direct": [
+        "Arc Warden",
+        "Axe",
+        "Bex & Bogg",
+        "Dark Seer",
+        "Dawnbreaker",
+        "Dazzle",
+        "Gyrocopter",
+        "Hoodwink",
+        "Invoker",
+        "Kez",
+        "Kunkka",
+        "Legion Commander",
+        "Lina",
+        "Marci",
+        "Mars",
+        "Mirana",
+        "Muerta",
+        "Snapfire",
+        "Sniper",
+        "Troll Warlord",
+        "Ursa",
+        "Void Spirit",
+        "Windranger"
+      ],
+      "auto": []
+    },
+    {
+      "name": "Trickster Cloak",
+      "r": "Solar Crest + Glimmer Cape + Scroll 1200",
+      "p": 5925,
+      "icon": "trickster_cloak",
+      "kind": "Final",
+      "direct": [
+        "Bex & Bogg",
+        "Crystal Maiden",
+        "Dark Seer",
+        "Dazzle",
+        "Hoodwink",
+        "Keeper of the Light",
+        "Largo",
+        "Mirana",
+        "Oracle",
+        "Timbersaw",
+        "Snapfire",
+        "Spirit Breaker",
+        "Techies",
+        "Venomancer",
+        "Windranger"
+      ],
+      "auto": []
+    },
+    {
+      "name": "Trident",
+      "r": "Kaya + Sange + Yasha + Scroll 1000/Kaya and Sange + Yasha + Scroll 1000/Sange and Yasha + Kaya + Scroll 1000/Yasha and Kaya + Sange + Scroll 1000",
+      "p": 7000,
+      "icon": "trident",
+      "kind": "Final",
+      "direct": [
+        "Arc Warden",
+        "Bex & Bogg",
+        "Dazzle",
+        "Invoker",
+        "Keeper of the Light",
+        "Kez",
+        "Mirana",
+        "Oracle",
+        "Spirit Breaker",
+        "Techies",
+        "Venomancer",
+        "Void Spirit",
+        "Windranger"
+      ],
+      "auto": []
+    },
+    {
+      "name": "Vermillion Robe",
+      "r": "Radiance + Crimson Guard + Scroll 1000",
+      "p": 9425,
+      "icon": "vermillion_robe",
+      "kind": "Final",
+      "direct": [
+        "Axe",
+        "Bex & Bogg",
+        "Dawnbreaker",
+        "Kunkka",
+        "Largo",
+        "Legion Commander",
+        "Marci",
+        "Mars",
+        "Timbersaw",
+        "Spirit Breaker",
+        "Venomancer"
+      ],
+      "auto": []
+    },
+    {
+      "name": "Vindicator's Axe",
+      "r": "Mask of Madness + Demon Edge + Yasha + Scroll 250",
+      "p": 6250,
+      "icon": "vindicators_axe",
+      "kind": "Final",
+      "direct": [
+        "Dawnbreaker",
+        "Gyrocopter",
+        "Kez",
+        "Legion Commander",
+        "Lina",
+        "Marci",
+        "Mirana",
+        "Muerta",
+        "Snapfire",
+        "Sniper",
+        "Spirit Breaker",
+        "Troll Warlord",
+        "Ursa",
+        "Venomancer",
+        "Void Spirit",
+        "Windranger"
+      ],
+      "auto": []
+    },
+    {
+      "name": "Wand of the Brine",
+      "r": "Mystic Staff + Kaya + Scroll 600",
+      "p": 5400,
+      "icon": "wand_of_the_brine",
+      "kind": "Final",
+      "direct": [
+        "Bex & Bogg",
+        "Crystal Maiden",
+        "Dark Seer",
+        "Dazzle",
+        "Hoodwink",
+        "Keeper of the Light",
+        "Largo",
+        "Lina",
+        "Muerta",
+        "Oracle",
+        "Snapfire",
+        "Techies",
+        "Venomancer",
+        "Void Spirit"
+      ],
+      "auto": []
+    },
+    {
+      "name": "Watcher's Gaze",
+      "r": "Desolator + Helm of Iron Will + Scroll 1500",
+      "p": 5975,
+      "icon": "watchers_gaze",
+      "kind": "Final",
+      "direct": [
+        "Arc Warden",
+        "Dawnbreaker",
+        "Dazzle",
+        "Gyrocopter",
+        "Hoodwink",
+        "Kez",
+        "Kunkka",
+        "Legion Commander",
+        "Snapfire",
+        "Sniper",
+        "Troll Warlord",
+        "Ursa",
+        "Windranger"
+      ],
+      "auto": []
+    },
+    {
+      "name": "Apex",
+      "p": 7800,
+      "r": "Vambrace + Reaver + Scroll 3000/Vambrace + Mystic Staff + Scroll 3000/Vambrace + Eaglesong + Scroll 3000",
+      "icon": "apex",
+      "kind": "Final",
+      "direct": [
+        "Bex & Bogg",
+        "Crystal Maiden",
+        "Dark Seer",
+        "Gyrocopter",
+        "Hoodwink",
+        "Kunkka",
+        "Legion Commander",
+        "Lina",
+        "Timbersaw",
+        "Axe",
+        "Kez",
+        "Largo",
+        "Marci",
+        "Mirana",
+        "Muerta",
+        "Snapfire",
+        "Sniper",
+        "Techies",
+        "Troll Warlord",
+        "Venomancer",
+        "Void Spirit",
+        "Arc Warden",
+        "Dawnbreaker",
+        "Dazzle",
+        "Invoker",
+        "Keeper of the Light",
+        "Mars",
+        "Oracle",
+        "Spirit Breaker",
+        "Ursa",
+        "Windranger"
+      ],
+      "auto": []
+    },
+    {
+      "name": "Vambrace",
+      "r": "Bracer ×2 + Scroll 990/Null Talisman ×2 + Scroll 990/Wraith Band ×2 + Scroll 990",
+      "p": 2000,
+      "icon": "vambrace",
+      "kind": "Upgrade",
+      "direct": [
+        "Bex & Bogg",
+        "Crystal Maiden",
+        "Dark Seer",
+        "Gyrocopter",
+        "Hoodwink",
+        "Kunkka",
+        "Legion Commander",
+        "Lina",
+        "Timbersaw",
+        "Axe",
+        "Kez",
+        "Largo",
+        "Marci",
+        "Mirana",
+        "Muerta",
+        "Snapfire",
+        "Sniper",
+        "Techies",
+        "Troll Warlord",
+        "Venomancer",
+        "Void Spirit",
+        "Arc Warden",
+        "Dawnbreaker",
+        "Dazzle",
+        "Invoker",
+        "Keeper of the Light",
+        "Mars",
+        "Oracle",
+        "Spirit Breaker",
+        "Ursa",
+        "Windranger"
+      ],
+      "auto": []
+    },
+    {
+      "name": "Enchanted Quiver",
+      "r": "Broadsword + Staff of Wizardry + Scroll 700",
+      "p": 2700,
+      "icon": "enchanted_quiver",
+      "kind": "Upgrade",
+      "direct": [
+        "Arc Warden",
+        "Gyrocopter",
+        "Hoodwink",
+        "Invoker",
+        "Lina",
+        "Mirana",
+        "Muerta",
+        "Snapfire",
+        "Sniper",
+        "Troll Warlord",
+        "Venomancer",
+        "Windranger"
+      ],
+      "auto": []
+    },
+    {
+      "name": "Fairy's Trinket",
+      "r": "Fluffy Hat + Mantle of Intelligence + Scroll 460",
+      "p": 850,
+      "icon": "fairy_trinket",
+      "kind": "Upgrade",
+      "direct": [
+        "Arc Warden",
+        "Axe",
+        "Bex & Bogg",
+        "Crystal Maiden",
+        "Dark Seer",
+        "Dawnbreaker",
+        "Dazzle",
+        "Gyrocopter",
+        "Hoodwink",
+        "Invoker",
+        "Keeper of the Light",
+        "Kunkka",
+        "Largo",
+        "Lina",
+        "Mars",
+        "Mirana",
+        "Muerta",
+        "Oracle",
+        "Timbersaw",
+        "Snapfire",
+        "Sniper",
+        "Spirit Breaker",
+        "Techies",
+        "Venomancer",
+        "Void Spirit"
+      ],
+      "auto": []
+    },
+    {
+      "name": "Keen Optic",
+      "r": "Sage's Mask + Mantle of Intelligence + Scroll 200",
+      "p": 515,
+      "icon": "keen_optic",
+      "kind": "Upgrade",
+      "direct": [
+        "Crystal Maiden",
+        "Dazzle",
+        "Hoodwink",
+        "Invoker",
+        "Keeper of the Light",
+        "Largo",
+        "Lina",
+        "Muerta",
+        "Oracle",
+        "Snapfire",
+        "Sniper",
+        "Techies",
+        "Venomancer"
+      ],
+      "auto": []
+    },
+    {
+      "name": "Pelt of the Old Wolf",
+      "r": "Wind Lace + Ring of Protection + Talisman of Evasion",
+      "p": 1700,
+      "icon": "pelt_of_the_old_wolf",
+      "kind": "Upgrade",
+      "direct": [
+        "Bex & Bogg",
+        "Crystal Maiden",
+        "Dark Seer",
+        "Gyrocopter",
+        "Hoodwink",
+        "Kunkka",
+        "Legion Commander",
+        "Lina",
+        "Timbersaw",
+        "Axe",
+        "Kez",
+        "Largo",
+        "Marci",
+        "Mirana",
+        "Muerta",
+        "Snapfire",
+        "Sniper",
+        "Techies",
+        "Troll Warlord",
+        "Venomancer",
+        "Void Spirit",
+        "Arc Warden",
+        "Dawnbreaker",
+        "Dazzle",
+        "Invoker",
+        "Keeper of the Light",
+        "Mars",
+        "Oracle",
+        "Spirit Breaker",
+        "Ursa",
+        "Windranger"
+      ],
+      "auto": []
+    },
+    {
+      "name": "Quickening Charm",
+      "r": "Perseverance + Scroll 600",
+      "p": 2000,
+      "icon": "quickening_charm",
+      "kind": "Upgrade",
+      "direct": [
+        "Bex & Bogg",
+        "Crystal Maiden",
+        "Dark Seer",
+        "Gyrocopter",
+        "Hoodwink",
+        "Kunkka",
+        "Legion Commander",
+        "Lina",
+        "Timbersaw",
+        "Axe",
+        "Kez",
+        "Largo",
+        "Marci",
+        "Mirana",
+        "Muerta",
+        "Snapfire",
+        "Sniper",
+        "Techies",
+        "Troll Warlord",
+        "Venomancer",
+        "Void Spirit",
+        "Arc Warden",
+        "Dawnbreaker",
+        "Dazzle",
+        "Invoker",
+        "Keeper of the Light",
+        "Mars",
+        "Oracle",
+        "Spirit Breaker",
+        "Ursa",
+        "Windranger"
+      ],
+      "auto": []
+    },
+    {
+      "name": "Aghanim's Scepter",
+      "p": 4200,
+      "r": "Point Booster + Staff of Wizardry + Ogre Axe + Blade of Alacrity",
+      "icon": "ultimate_scepter",
+      "kind": "Normal"
+    },
+    {
+      "name": "Aghanim's Shard",
+      "p": 0,
+      "r": "",
+      "icon": "aghanims_shard",
+      "kind": "Normal"
+    },
+    {
+      "name": "Arcane Blink",
+      "p": 6800,
+      "r": "Blink Dagger + Mystic Staff + Scroll 1750",
+      "icon": "arcane_blink",
+      "kind": "Normal"
+    },
+    {
+      "name": "Assault Cuirass",
+      "p": 5125,
+      "r": "Buckler + Hyperstone + Platemail + Scroll 1300",
+      "icon": "assault",
+      "kind": "Normal"
+    },
+    {
+      "name": "Battle Fury",
+      "p": 3900,
+      "r": "Perseverance + Broadsword ×2 + Quelling Blade + Scroll 400",
+      "icon": "bfury",
+      "kind": "Normal"
+    },
+    {
+      "name": "Black King Bar",
+      "p": 4050,
+      "r": "Mithril Hammer + Ogre Axe + Scroll 1450",
+      "icon": "black_king_bar",
+      "kind": "Normal"
+    },
+    {
+      "name": "Bloodstone",
+      "p": 4700,
+      "r": "Veil of Discord + Soul Booster",
+      "icon": "bloodstone",
+      "kind": "Normal"
+    },
+    {
+      "name": "Bloodthorn",
+      "p": 6250,
+      "r": "Orchid Malevolence + Oblivion Staff + Scroll 1350",
+      "icon": "bloodthorn",
+      "kind": "Normal"
+    },
+    {
+      "name": "Boots of Bearing",
+      "p": 4225,
+      "r": "Tranquil Boots (Midway) + Drum of Endurance + Ring of Tarrasque",
+      "icon": "boots_of_bearing",
+      "kind": "Normal"
+    },
+    {
+      "name": "Butterfly",
+      "p": 5000,
+      "r": "Eaglesong + Talisman of Evasion + Quarterstaff",
+      "icon": "butterfly",
+      "kind": "Normal"
+    },
+    {
+      "name": "Caduceus",
+      "p": 5400,
+      "r": "Force Staff + Phylactery + Scroll 600",
+      "icon": "caduceus",
+      "kind": "Normal"
+    },
+    {
+      "name": "Crella's Crozier",
+      "p": 4800,
+      "r": "Ghost Scepter + Soul Booster + Scroll 300",
+      "icon": "crellas_crozier",
+      "kind": "Normal"
+    },
+    {
+      "name": "Daedalus",
+      "p": 5200,
+      "r": "Crystalys + Demon Edge + Scroll 1000",
+      "icon": "greater_crit",
+      "kind": "Normal"
+    },
+    {
+      "name": "Dagon 5",
+      "p": 7400,
+      "r": "Dagon 4 + Scroll 1100",
+      "icon": "dagon_5",
+      "kind": "Normal"
+    },
+    {
+      "name": "Desolator",
+      "p": 3500,
+      "r": "Mithril Hammer ×2 + Orb of Blight",
+      "icon": "desolator",
+      "kind": "Normal"
+    },
+    {
+      "name": "Ethereal Blade",
+      "p": 5200,
+      "r": "Ultimate Orb + Ghost Scepter + Scroll 900",
+      "icon": "ethereal_blade",
+      "kind": "Normal"
+    },
+    {
+      "name": "Eye of Skadi",
+      "p": 5900,
+      "r": "Ultimate Orb ×2 + Orb of Frost",
+      "icon": "skadi",
+      "kind": "Normal"
+    },
+    {
+      "name": "Gleipnir",
+      "p": 4650,
+      "r": "Rod of Atos + Point Booster + Chasm Stone + Scroll 300",
+      "icon": "gungir",
+      "kind": "Normal"
+    },
+    {
+      "name": "Guardian Greaves",
+      "p": 4350,
+      "r": "Arcane Boots + Mekansm + Scroll 1075",
+      "icon": "guardian_greaves",
+      "kind": "Normal"
+    },
+    {
+      "name": "Harpoon",
+      "p": 4700,
+      "r": "Echo Sabre + Dragon Lance",
+      "icon": "harpoon",
+      "kind": "Normal"
+    },
+    {
+      "name": "Hurricane Pike",
+      "p": 4550,
+      "r": "Force Staff + Dragon Lance + Scroll 350",
+      "icon": "hurricane_pike",
+      "kind": "Normal"
+    },
+    {
+      "name": "Hydra's Breath",
+      "p": 5900,
+      "r": "Specialist's Array + Dragon Lance + Orb of Venom + Scroll 1000",
+      "icon": "hydras_breath",
+      "kind": "Normal"
+    },
+    {
+      "name": "Kaya and Sange",
+      "p": 4000,
+      "r": "Kaya + Sange",
+      "icon": "kaya_and_sange",
+      "kind": "Normal"
+    },
+    {
+      "name": "Manta Style",
+      "p": 4550,
+      "r": "Yasha + Diadem + Scroll 1550",
+      "icon": "manta",
+      "kind": "Normal"
+    },
+    {
+      "name": "Mjollnir",
+      "p": 5500,
+      "r": "Maelstrom + Hyperstone + Scroll 550",
+      "icon": "mjollnir",
+      "kind": "Normal"
+    },
+    {
+      "name": "Monkey King Bar",
+      "p": 5000,
+      "r": "Demon Edge + Blitz Knuckles + Quarterstaff + Scroll 900",
+      "icon": "monkey_king_bar",
+      "kind": "Normal"
+    },
+    {
+      "name": "Moon Shard",
+      "p": 4000,
+      "r": "Hyperstone ×2",
+      "icon": "moon_shard",
+      "kind": "Normal"
+    },
+    {
+      "name": "Octarine Core",
+      "p": 5100,
+      "r": "Soul Booster + Tiara of Selemene + Scroll 400",
+      "icon": "octarine_core",
+      "kind": "Normal"
+    },
+    {
+      "name": "Overwhelming Blink",
+      "p": 6800,
+      "r": "Blink Dagger + Reaver + Scroll 1750",
+      "icon": "overwhelming_blink",
+      "kind": "Normal"
+    },
+    {
+      "name": "Parasma",
+      "p": 5975,
+      "r": "Witch Blade + Mystic Staff + Scroll 400",
+      "icon": "devastator",
+      "kind": "Normal"
+    },
+    {
+      "name": "Radiance",
+      "p": 4700,
+      "r": "Sacred Relic + Talisman of Evasion",
+      "icon": "radiance",
+      "kind": "Normal"
+    },
+    {
+      "name": "Refresher Orb",
+      "p": 5000,
+      "r": "Ring of Tarrasque + Tiara of Selemene + Scroll 1600",
+      "icon": "refresher",
+      "kind": "Normal"
+    },
+    {
+      "name": "Ristul's Devotion",
+      "p": 3800,
+      "r": "Vladmir's Offering + Splintmail + Voodoo Mask",
+      "icon": "ristuls_devotion",
+      "kind": "Normal"
+    },
+    {
+      "name": "Sabatons of Mordiggian",
+      "p": 5950,
+      "r": "Phase Boots + Armlet of Mordiggian + Scroll 2000",
+      "icon": "berserkers_sabatons",
+      "kind": "Normal"
+    },
+    {
+      "name": "Sange and Yasha",
+      "p": 4000,
+      "r": "Sange + Yasha",
+      "icon": "sange_and_yasha",
+      "kind": "Normal"
+    },
+    {
+      "name": "Satanic",
+      "p": 5050,
+      "r": "Reaver + Claymore + Morbid Mask",
+      "icon": "satanic",
+      "kind": "Normal"
+    },
+    {
+      "name": "Shiva's Guard",
+      "p": 4500,
+      "r": "Platemail + Splintmail + Chasm Stone + Scroll 1250",
+      "icon": "shivas_guard",
+      "kind": "Normal"
+    },
+    {
+      "name": "Solar Crest",
+      "p": 2575,
+      "r": "Pavise + Chainmail + Wind Lace + Scroll 600",
+      "icon": "solar_crest",
+      "kind": "Normal"
+    },
+    {
+      "name": "Starforge",
+      "p": 6000,
+      "r": "Meteor Hammer + Ultimate Orb + Scroll 450",
+      "icon": "starforge",
+      "kind": "Normal"
+    },
+    {
+      "name": "Swift Blink",
+      "p": 6800,
+      "r": "Blink Dagger + Eaglesong + Scroll 1750",
+      "icon": "swift_blink",
+      "kind": "Normal"
+    },
+    {
+      "name": "Wind Waker",
+      "p": 6800,
+      "r": "Eul's Scepter of Divinity + Mystic Staff + Scroll 1400",
+      "icon": "wind_waker",
+      "kind": "Normal"
+    },
+    {
+      "name": "Yasha and Kaya",
+      "p": 4000,
+      "r": "Yasha + Kaya",
+      "icon": "yasha_and_kaya",
+      "kind": "Normal"
+    },
+    {
+      "name": "Aether Lens",
+      "p": 2100,
+      "r": "Energy Booster + Void Stone + Scroll 600",
+      "icon": "aether_lens",
+      "kind": "Normal"
+    },
+    {
+      "name": "Arcane Boots",
+      "p": 1500,
+      "r": "Boots of Speed + Ring of Basilius + Wizard Hat + Scroll 325",
+      "icon": "arcane_boots",
+      "kind": "Normal"
+    },
+    {
+      "name": "Armlet of Mordiggian",
+      "p": 2500,
+      "r": "Helm of Iron Will + Gloves of Haste + Blades of Attack + Scroll 625",
+      "icon": "armlet",
+      "kind": "Normal"
+    },
+    {
+      "name": "Blink Dagger",
+      "p": 2250,
+      "r": "",
+      "icon": "blink",
+      "kind": "Normal"
+    },
+    {
+      "name": "Bracer",
+      "p": 505,
+      "r": "Circlet + Gauntlets of Strength + Scroll 210",
+      "icon": "bracer",
+      "kind": "Normal"
+    },
+    {
+      "name": "Consecrated Wraps",
+      "p": 2600,
+      "r": "Vitality Booster + Shawl + Crown + Scroll 700",
+      "icon": "consecrated_wraps",
+      "kind": "Normal"
+    },
+    {
+      "name": "Crimson Guard",
+      "p": 3725,
+      "r": "Vanguard + Buckler + Helm of Iron Will + Scroll 625",
+      "icon": "crimson_guard",
+      "kind": "Normal"
+    },
+    {
+      "name": "Crystalys",
+      "p": 2000,
+      "r": "Claymore + Blades of Attack + Scroll 200",
+      "icon": "lesser_crit",
+      "kind": "Normal"
+    },
+    {
+      "name": "Dagon",
+      "p": 3000,
+      "r": "Point Booster + Crown + Wizard Hat + Scroll 1100",
+      "icon": "dagon",
+      "kind": "Normal"
+    },
+    {
+      "name": "Dagon 2",
+      "p": 4100,
+      "r": "Dagon + Scroll 1100",
+      "icon": "dagon_2",
+      "kind": "Normal"
+    },
+    {
+      "name": "Dagon 3",
+      "p": 5200,
+      "r": "Dagon 2 + Scroll 1100",
+      "icon": "dagon_3",
+      "kind": "Normal"
+    },
+    {
+      "name": "Dagon 4",
+      "p": 6300,
+      "r": "Dagon 3 + Scroll 1100",
+      "icon": "dagon_4",
+      "kind": "Normal"
+    },
+    {
+      "name": "Dragon Lance",
+      "p": 2000,
+      "r": "Blade of Alacrity + Belt of Strength + Scroll 550",
+      "icon": "dragon_lance",
+      "kind": "Normal"
+    },
+    {
+      "name": "Echo Sabre",
+      "p": 2700,
+      "r": "Ogre Axe + Broadsword + Void Stone",
+      "icon": "echo_sabre",
+      "kind": "Normal"
+    },
+    {
+      "name": "Eul's Scepter of Divinity",
+      "p": 2600,
+      "r": "Staff of Wizardry + Void Stone + Wind Lace + Scroll 675",
+      "icon": "cyclone",
+      "kind": "Normal"
+    },
+    {
+      "name": "Falcon Blade",
+      "p": 1125,
+      "r": "Blades of Attack + Fluffy Hat + Sage's Mask + Scroll 250",
+      "icon": "falcon_blade",
+      "kind": "Normal"
+    },
+    {
+      "name": "Force Staff",
+      "p": 2200,
+      "r": "Staff of Wizardry + Fluffy Hat + Scroll 950",
+      "icon": "force_staff",
+      "kind": "Normal"
+    },
+    {
+      "name": "Glimmer Cape",
+      "p": 2150,
+      "r": "Shadow Amulet + Shawl + Scroll 800",
+      "icon": "glimmer_cape",
+      "kind": "Normal"
+    },
+    {
+      "name": "Kaya",
+      "p": 2000,
+      "r": "Staff of Wizardry + Robe of the Magi + Scroll 550",
+      "icon": "kaya",
+      "kind": "Normal"
+    },
+    {
+      "name": "Maelstrom",
+      "p": 2950,
+      "r": "Mithril Hammer + Gloves of Haste + Scroll 900",
+      "icon": "maelstrom",
+      "kind": "Normal"
+    },
+    {
+      "name": "Mage Slayer",
+      "p": 3100,
+      "r": "Perseverance + Cloak + Blades of Attack + Orb of Venom",
+      "icon": "mage_slayer",
+      "kind": "Normal"
+    },
+    {
+      "name": "Mask of Madness",
+      "p": 1800,
+      "r": "Morbid Mask + Quarterstaff",
+      "icon": "mask_of_madness",
+      "kind": "Normal"
+    },
+    {
+      "name": "Mekansm",
+      "p": 1775,
+      "r": "Headdress + Chainmail + Scroll 850",
+      "icon": "mekansm",
+      "kind": "Normal"
+    },
+    {
+      "name": "Meteor Hammer",
+      "p": 2750,
+      "r": "Kaya + Crown + Scroll 300",
+      "icon": "meteor_hammer",
+      "kind": "Normal"
+    },
+    {
+      "name": "Necronomicon",
+      "p": 2700,
+      "r": "Staff of Wizardry + Belt of Strength + Scroll 1250",
+      "icon": "necronomicon",
+      "kind": "Normal"
+    },
+    {
+      "name": "Necronomicon 2",
+      "p": 3950,
+      "r": "Necronomicon + Scroll 1250",
+      "icon": "necronomicon_2",
+      "kind": "Normal"
+    },
+    {
+      "name": "Necronomicon 3",
+      "p": 5200,
+      "r": "Necronomicon 2 + Scroll 1250",
+      "icon": "necronomicon_3",
+      "kind": "Normal"
+    },
+    {
+      "name": "Null Talisman",
+      "p": 505,
+      "r": "Circlet + Mantle of Intelligence + Scroll 210",
+      "icon": "null_talisman",
+      "kind": "Normal"
+    },
+    {
+      "name": "Orchid Malevolence",
+      "p": 3275,
+      "r": "Oblivion Staff + Claymore + Scroll 300",
+      "icon": "orchid",
+      "kind": "Normal"
+    },
+    {
+      "name": "Phase Boots",
+      "p": 1450,
+      "r": "Boots of Speed + Chainmail + Blades of Attack",
+      "icon": "phase_boots",
+      "kind": "Normal"
+    },
+    {
+      "name": "Phylactery",
+      "p": 2600,
+      "r": "Perseverance + Diadem + Scroll 200",
+      "icon": "phylactery",
+      "kind": "Normal"
+    },
+    {
+      "name": "Pipe of Insight",
+      "p": 3725,
+      "r": "Ring of Tarrasque + Cloak + Shawl + Scroll 675",
+      "icon": "pipe",
+      "kind": "Normal"
+    },
+    {
+      "name": "Power Treads",
+      "p": 1400,
+      "r": "Boots of Speed + Gloves of Haste + Belt of Strength",
+      "icon": "power_treads",
+      "kind": "Normal"
+    },
+    {
+      "name": "Rod of Atos",
+      "p": 2250,
+      "r": "Staff of Wizardry + Vitality Booster + Scroll 250",
+      "icon": "rod_of_atos",
+      "kind": "Normal"
+    },
+    {
+      "name": "Sange",
+      "p": 2000,
+      "r": "Ogre Axe + Belt of Strength + Scroll 550",
+      "icon": "sange",
+      "kind": "Normal"
+    },
+    {
+      "name": "Soul Ring",
+      "p": 805,
+      "r": "Ring of Protection + Gauntlets of Strength ×2 + Scroll 350",
+      "icon": "soul_ring",
+      "kind": "Normal"
+    },
+    {
+      "name": "Tranquil Boots",
+      "p": 900,
+      "r": "Boots of Speed + Wind Lace + Ring of Regen",
+      "icon": "tranquil_boots",
+      "kind": "Normal"
+    },
+    {
+      "name": "Tranquil Boots (Midway)",
+      "p": 900,
+      "r": "Boots of Speed + Wind Lace + Ring of Regen",
+      "icon": "tranquil_boots",
+      "kind": "Normal"
+    },
+    {
+      "name": "Vanguard",
+      "p": 1700,
+      "r": "Vitality Booster + Ring of Health",
+      "icon": "vanguard",
+      "kind": "Normal"
+    },
+    {
+      "name": "Veil of Discord",
+      "p": 1700,
+      "r": "Voodoo Mask + Robe of the Magi + Fluffy Hat + Scroll 350",
+      "icon": "veil_of_discord",
+      "kind": "Normal"
+    },
+    {
+      "name": "Vladmir's Offering",
+      "p": 2200,
+      "r": "Buckler + Ring of Basilius + Morbid Mask + Blades of Attack",
+      "icon": "vladmir",
+      "kind": "Normal"
+    },
+    {
+      "name": "Witch Blade",
+      "p": 2775,
+      "r": "Oblivion Staff + Chainmail + Scroll 650",
+      "icon": "witch_blade",
+      "kind": "Normal"
+    },
+    {
+      "name": "Wraith Band",
+      "p": 505,
+      "r": "Circlet + Slippers of Agility + Scroll 210",
+      "icon": "wraith_band",
+      "kind": "Normal"
+    },
+    {
+      "name": "Yasha",
+      "p": 2000,
+      "r": "Blade of Alacrity + Band of Elvenskin + Scroll 550",
+      "icon": "yasha",
+      "kind": "Normal"
+    },
+    {
+      "name": "Unwavering Condition",
+      "p": 0,
+      "r": "",
+      "icon": "unwavering_condition",
+      "kind": "Event"
+    }
+  ]
+}
