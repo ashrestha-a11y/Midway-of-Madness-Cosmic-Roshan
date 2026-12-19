@@ -152,6 +152,75 @@ function Pic({ x, h }) {
     </span>
   );
 }
+const basePrices = {
+  "Drum of Endurance": 1625,
+  "Belt of Strength": 450,
+  "Blade of Alacrity": 1000,
+  "Blades of Attack": 450,
+  "Orb of Blight": 300,
+  "Blitz Knuckles": 1000,
+  "Boots of Speed": 500,
+  "Band of Elvenskin": 450,
+  "Broadsword": 1000,
+  "Broom Handle": 600,
+  "Buckler": 425,
+  "Chainmail": 500,
+  "Chasm Stone": 900,
+  "Circlet": 155,
+  "Claymore": 1350,
+  "Cloak": 900,
+  "Crown": 450,
+  "Demon Edge": 2200,
+  "Diadem": 1000,
+  "Eaglesong": 2800,
+  "Energy Booster": 800,
+  "Fluffy Hat": 250,
+  "Gauntlets of Strength": 140,
+  "Ghost Scepter": 1500,
+  "Gloves of Haste": 450,
+  "Headdress": 425,
+  "Helm of Iron Will": 975,
+  "Hyperstone": 2000,
+  "Morbid Mask": 900,
+  "Mantle of Intelligence": 140,
+  "Mithril Hammer": 1600,
+  "Mystic Staff": 2800,
+  "Oblivion Staff": 1625,
+  "Ogre Axe": 1000,
+  "Orb of Frost": 300,
+  "Orb of Venom": 350,
+  "Pavise": 1250,
+  "Perseverance": 1400,
+  "Platemail": 1400,
+  "Point Booster": 1200,
+  "Quarterstaff": 900,
+  "Quelling Blade": 100,
+  "Reaver": 2800,
+  "Sacred Relic": 3400,
+  "Ring of Basilius": 425,
+  "Ring of Health": 700,
+  "Ring of Protection": 175,
+  "Ring of Regen": 175,
+  "Ring of Tarrasque": 1700,
+  "Robe of the Magi": 450,
+  "Shadow Amulet": 900,
+  "Shawl": 450,
+  "Slippers of Agility": 140,
+  "Sage's Mask": 175,
+  "Soul Booster": 3000,
+  "Specialist's Array": 2550,
+  "Splintmail": 950,
+  "Staff of Wizardry": 1000,
+  "Talisman of Evasion": 1300,
+  "Tiara of Selemene": 1700,
+  "Ultimate Orb": 2800,
+  "Vampire Fangs": 1850,
+  "Vitality Booster": 1000,
+  "Void Stone": 700,
+  "Voodoo Mask": 650,
+  "Wind Lace": 225,
+  "Wizard Hat": 250
+};
 const treeStyle = `
 .recipeTree{position:fixed;z-index:9999;width:min(384px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:auto;overscroll-behavior:contain;border:1px solid #9f8555;border-radius:13px;background:linear-gradient(150deg,#1b2a32,#0a1217 75%);box-shadow:0 14px 46px #000b;padding:28px 10px 10px;color:#e6efeb;text-align:center}
 .recipeTree .closeTree{position:absolute;right:5px;top:4px;color:#c9d7d7;font-size:20px;padding:2px 9px}
@@ -163,7 +232,7 @@ const treeStyle = `
 .treeLink{display:block;width:100%;height:20px}
 .treeRoot{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px;background:#21343b;border:1px solid #91794e;border-radius:9px;text-align:left;font:20px Georgia}
 .treeRoot .pic{width:65px;height:48px;box-shadow:0 0 13px #eab45b44;border:1px solid #edc379}
-.treeRoot b{display:block;margin:3px 0 0}
+.recipeTree .treePrice,.treeRoot b{color:#ffd16b;font-variant-numeric:tabular-nums}.recipeTree .treePrice{margin:0;font:bold 12px/1.3 system-ui;white-space:nowrap}.treeLine:has(>:nth-child(6)) .treePrice{font-size:10px}.treeRoot b{display:block;margin:3px 0 0}
 .recipeTree .muted{color:#9aafb4;font-size:12px;margin:4px 0 10px}
 .treeRoutes{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:8px}
 .treeRoutes button{padding:4px 8px;font-size:12px}
@@ -178,7 +247,7 @@ function Preview({ anchor, close, hold, leave, select }) {
   const [route, setRoute] = state(0);
   const panel = React.useRef(null);
   const name = anchor.name,
-    root = byName[name] || { name, icon: ingredients[name] };
+    root = byName[name] || { name, icon: ingredients[name],p:basePrices[name] };
   const routes = (root.r || "").split("/").map(r => r.trim()).filter(Boolean);
   const parts = (routes[route] || "").split(" + ").filter(Boolean);
   const parents = upgrades(name).map((y) => y.name);
@@ -247,15 +316,20 @@ function Preview({ anchor, close, hold, leave, select }) {
       </svg>
     );
   }
-  function node(label, i) {
+  function node(label, i, isPart=false) {
     const n = baseName(label),
       scroll = n.startsWith("Scroll "),
       y = byName[n];
     const obj = y || { name: n, icon: scroll ? "recipe" : ingredients[n] };
+    const count=Number(label.match(/ ×(\d+)$/)?.[1] || 1)
+    const shopOptic=isPart && name==="Telescope" && n==="Keen Optic"
+    const unit=scroll ? Number(n.slice(7)) : shopOptic ? 600 : y?.p ?? basePrices[n]
     const body = (
       <>
         <Pic x={obj} />
-        <span>{scroll ? "Scroll · " + money(+n.slice(7)) : label}</span>
+        <span>{scroll ? "Scroll" : label}</span>
+        <strong className="treePrice">{money(unit*count)}</strong>
+        {shopOptic && <span>Shop price</span>}
       </>
     );
     return y ? (
@@ -296,7 +370,7 @@ function Preview({ anchor, close, hold, leave, select }) {
       </button>
       {parents.length > 0 && (
         <>
-          <div className="treeLine">{parents.map(node)}</div>
+          <div className="treeLine">{parents.map((label,i)=>node(label,i))}</div>
           {links(parents.length, true)}
         </>
       )}
@@ -323,7 +397,7 @@ function Preview({ anchor, close, hold, leave, select }) {
       {parts.length > 0 && (
         <>
           {links(parts.length, false)}
-          <div className="treeLine">{parts.map(node)}</div>
+          <div className="treeLine">{parts.map((label,i)=>node(label,i,true))}</div>
         </>
       )}
     </div>
