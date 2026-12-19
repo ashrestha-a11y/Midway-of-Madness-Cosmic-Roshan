@@ -1,4 +1,4 @@
-import { Account, useProgress } from "./cloud";
+import { Account, useProgress, suggestionKeys } from "./cloud";
 import React, { useState as state } from "react";
 import { createRoot } from "react-dom/client";
 import { heroes, data } from "./catalog.json";
@@ -161,26 +161,26 @@ const basePrices = {
   "Blitz Knuckles": 1000,
   "Boots of Speed": 500,
   "Band of Elvenskin": 450,
-  "Broadsword": 1000,
+  Broadsword: 1000,
   "Broom Handle": 600,
-  "Buckler": 425,
-  "Chainmail": 500,
+  Buckler: 425,
+  Chainmail: 500,
   "Chasm Stone": 900,
-  "Circlet": 155,
-  "Claymore": 1350,
-  "Cloak": 900,
-  "Crown": 450,
+  Circlet: 155,
+  Claymore: 1350,
+  Cloak: 900,
+  Crown: 450,
   "Demon Edge": 2200,
-  "Diadem": 1000,
-  "Eaglesong": 2800,
+  Diadem: 1000,
+  Eaglesong: 2800,
   "Energy Booster": 800,
   "Fluffy Hat": 250,
   "Gauntlets of Strength": 140,
   "Ghost Scepter": 1500,
   "Gloves of Haste": 450,
-  "Headdress": 425,
+  Headdress: 425,
   "Helm of Iron Will": 975,
-  "Hyperstone": 2000,
+  Hyperstone: 2000,
   "Morbid Mask": 900,
   "Mantle of Intelligence": 140,
   "Mithril Hammer": 1600,
@@ -189,13 +189,13 @@ const basePrices = {
   "Ogre Axe": 1000,
   "Orb of Frost": 300,
   "Orb of Venom": 350,
-  "Pavise": 1250,
-  "Perseverance": 1400,
-  "Platemail": 1400,
+  Pavise: 1250,
+  Perseverance: 1400,
+  Platemail: 1400,
   "Point Booster": 1200,
-  "Quarterstaff": 900,
+  Quarterstaff: 900,
   "Quelling Blade": 100,
-  "Reaver": 2800,
+  Reaver: 2800,
   "Sacred Relic": 3400,
   "Ring of Basilius": 425,
   "Ring of Health": 700,
@@ -204,12 +204,12 @@ const basePrices = {
   "Ring of Tarrasque": 1700,
   "Robe of the Magi": 450,
   "Shadow Amulet": 900,
-  "Shawl": 450,
+  Shawl: 450,
   "Slippers of Agility": 140,
   "Sage's Mask": 175,
   "Soul Booster": 3000,
   "Specialist's Array": 2550,
-  "Splintmail": 950,
+  Splintmail: 950,
   "Staff of Wizardry": 1000,
   "Talisman of Evasion": 1300,
   "Tiara of Selemene": 1700,
@@ -219,7 +219,7 @@ const basePrices = {
   "Void Stone": 700,
   "Voodoo Mask": 650,
   "Wind Lace": 225,
-  "Wizard Hat": 250
+  "Wizard Hat": 250,
 };
 const treeStyle = `
 .recipeTree{position:fixed;z-index:9999;width:min(384px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:auto;overscroll-behavior:contain;border:1px solid #9f8555;border-radius:13px;background:linear-gradient(150deg,#1b2a32,#0a1217 75%);box-shadow:0 14px 46px #000b;padding:28px 10px 10px;color:#e6efeb;text-align:center}
@@ -247,8 +247,15 @@ function Preview({ anchor, close, hold, leave, select }) {
   const [route, setRoute] = state(0);
   const panel = React.useRef(null);
   const name = anchor.name,
-    root = byName[name] || { name, icon: ingredients[name],p:basePrices[name] };
-  const routes = (root.r || "").split("/").map(r => r.trim()).filter(Boolean);
+    root = byName[name] || {
+      name,
+      icon: ingredients[name],
+      p: basePrices[name],
+    };
+  const routes = (root.r || "")
+    .split("/")
+    .map((r) => r.trim())
+    .filter(Boolean);
   const parts = (routes[route] || "").split(" + ").filter(Boolean);
   const parents = upgrades(name).map((y) => y.name);
   React.useLayoutEffect(() => {
@@ -316,19 +323,23 @@ function Preview({ anchor, close, hold, leave, select }) {
       </svg>
     );
   }
-  function node(label, i, isPart=false) {
+  function node(label, i, isPart = false) {
     const n = baseName(label),
       scroll = n.startsWith("Scroll "),
       y = byName[n];
     const obj = y || { name: n, icon: scroll ? "recipe" : ingredients[n] };
-    const count=Number(label.match(/ ×(\d+)$/)?.[1] || 1)
-    const shopOptic=isPart && name==="Telescope" && n==="Keen Optic"
-    const unit=scroll ? Number(n.slice(7)) : shopOptic ? 600 : y?.p ?? basePrices[n]
+    const count = Number(label.match(/ ×(\d+)$/)?.[1] || 1);
+    const shopOptic = isPart && name === "Telescope" && n === "Keen Optic";
+    const unit = scroll
+      ? Number(n.slice(7))
+      : shopOptic
+        ? 600
+        : (y?.p ?? basePrices[n]);
     const body = (
       <>
         <Pic x={obj} />
         <span>{scroll ? "Scroll" : label}</span>
-        <strong className="treePrice">{money(unit*count)}</strong>
+        <strong className="treePrice">{money(unit * count)}</strong>
         {shopOptic && <span>Shop price</span>}
       </>
     );
@@ -370,7 +381,9 @@ function Preview({ anchor, close, hold, leave, select }) {
       </button>
       {parents.length > 0 && (
         <>
-          <div className="treeLine">{parents.map((label,i)=>node(label,i))}</div>
+          <div className="treeLine">
+            {parents.map((label, i) => node(label, i))}
+          </div>
           {links(parents.length, true)}
         </>
       )}
@@ -397,7 +410,9 @@ function Preview({ anchor, close, hold, leave, select }) {
       {parts.length > 0 && (
         <>
           {links(parts.length, false)}
-          <div className="treeLine">{parts.map((label,i)=>node(label,i,true))}</div>
+          <div className="treeLine">
+            {parts.map((label, i) => node(label, i, true))}
+          </div>
         </>
       )}
     </div>
@@ -421,7 +436,7 @@ function usePreview(select) {
   React.useEffect(() => () => hold(), []);
   function bind(name) {
     const show = (el, ms) => {
-      if(anchor && anchor.el !== el) setAnchor(null);
+      if (anchor && anchor.el !== el) setAnchor(null);
       hold();
       timer.current = setTimeout(() => {
         if (el.isConnected) setAnchor({ el, name });
@@ -519,6 +534,17 @@ function App({ user }) {
     [tab, category] = state("Antiques");
   const plan = plans[h] || [],
     included = plan.includes(x.name);
+  const keys = suggestionKeys(h);
+  const suggested = [...new Set(keys.flatMap((key) => plans[key] || []))];
+  const picked = suggested.includes(x.name);
+  function suggest(list) {
+    if (list.length > 12) return;
+    change(wins, {
+      ...plans,
+      [keys[0]]: list.slice(0, 6),
+      [keys[1]]: list.slice(6),
+    });
+  }
   function update(list) {
     let p = { ...plans, [h]: list };
     change(wins, p);
@@ -753,7 +779,12 @@ function App({ user }) {
                   >
                     <Pic x={y} />
                     <div>
-                      {y.name} {plan.includes(y.name) && "✓"}
+                      {y.name} {plan.includes(y.name) && "✓"}{" "}
+                      {suggested.includes(y.name) && (
+                        <span title="Suggested item" style={{ color: "#ffd16b" }}>
+                          ★
+                        </span>
+                      )}
                       <sub>{status(y)}</sub>
                     </div>
                     <b>{money(y.p)}</b>
@@ -764,49 +795,94 @@ function App({ user }) {
               </div>
             </section>
             <aside>
-              <article>
-                <div className="line">
-                  <small>MY BUILD　 {plan.length} / 6</small>
-                  <b>
-                    {money(plan.reduce((s, n) => s + byName[n].p, 0))}
-                    {plan.some((n) => !byName[n].p) && " + unpriced"}
-                  </b>
-                </div>
-                <div className="slots">
-                  {Array.from({ length: 6 }, (_, i) =>
-                    plan[i] ? (
-                      <button
-                        key={plan[i]}
-                        {...bind(plan[i])}
-                        aria-label={plan[i]}
-                        onClick={() => item(byName[plan[i]])}
-                      >
-                        <Pic x={byName[plan[i]]} />
-                      </button>
-                    ) : (
-                      <span key={i}>{i + 1}</span>
-                    ),
-                  )}
-                </div>
-                {plan.length > 0 && (
-                  <details>
-                    <summary>Build order & removal</summary>
-                    {plan.map((n, i) => (
-                      <div className="line" key={n}>
-                        <button {...bind(n)} onClick={() => item(byName[n])}>
-                          {i + 1}. {n}
-                        </button>
-                        <button
-                          aria-label={"Remove " + n}
-                          onClick={() => update(plan.filter((a) => a !== n))}
-                        >
-                          ×
-                        </button>
-                      </div>
-                    ))}
-                  </details>
-                )}
-              </article>
+              {[true, false].map((isSuggested) => {
+                const list = isSuggested ? suggested : plan;
+                const limit = isSuggested ? 12 : 6;
+                return (
+                  <article
+                    key={String(isSuggested)}
+                    aria-label={isSuggested ? "Item Suggestions" : "My build"}
+                  >
+                    <div className="line">
+                      <small>
+                        {isSuggested ? "ITEM SUGGESTIONS" : "MY BUILD"}{"　"}
+                        {list.length} / {limit}
+                      </small>
+                      <b>
+                        {money(list.reduce((sum, n) => sum + byName[n].p, 0))}
+                        {list.some((n) => !byName[n].p) && " + unpriced"}
+                      </b>
+                    </div>
+                    <div className="slots">
+                      {Array.from({ length: limit }, (_, i) => {
+                        const n = list[i];
+                        return n ? (
+                          <button
+                            key={n}
+                            {...bind(n)}
+                            aria-label={n}
+                            onClick={() => item(byName[n])}
+                          >
+                            <Pic x={byName[n]} />
+                          </button>
+                        ) : (
+                          <span key={i}>{i + 1}</span>
+                        );
+                      })}
+                    </div>
+                    {list.length > 0 && (
+                      <details key={h}>
+                        <summary>
+                          {isSuggested
+                            ? "Manage suggestions"
+                            : "Build order & removal"}
+                        </summary>
+                        {list.map((n, i) => (
+                          <div className="line" key={n}>
+                            <button
+                              {...bind(n)}
+                              onClick={() => item(byName[n])}
+                            >
+                              {i + 1}. {n}
+                            </button>
+                            {isSuggested && (
+                              <button
+                                style={{ marginLeft: "auto", color: "#8ee1ca" }}
+                                disabled={
+                                  plan.includes(n) ||
+                                  plan.length >= 6 ||
+                                  !eligible(byName[n], h)
+                                }
+                                onClick={() => update([...plan, n])}
+                              >
+                                {plan.includes(n)
+                                  ? "✓ In build"
+                                  : plan.length >= 6
+                                    ? "Full"
+                                    : "+ Build"}
+                              </button>
+                            )}
+                            <button
+                              aria-label={
+                                "Remove " +
+                                n +
+                                (isSuggested ? " from suggestions" : "")
+                              }
+                              onClick={() =>
+                                (isSuggested ? suggest : update)(
+                                  list.filter((a) => a !== n),
+                                )
+                              }
+                            >
+                              ×
+                            </button>
+                          </div>
+                        ))}
+                      </details>
+                    )}
+                  </article>
+                );
+              })}
               <article>
                 <div className="line">
                   <small>
@@ -843,6 +919,36 @@ function App({ user }) {
                       : plan.length === 6
                         ? "Build full"
                         : "+ Add to build"}
+                </button>
+                <button
+                  className="suggest"
+                  style={{
+                    width: "100%",
+                    justifyContent: "center",
+                    marginTop: 8,
+                    color: "#ffda8d",
+                    borderColor: "#847042",
+                    background: picked ? "#413522" : "#20282b",
+                  }}
+                  aria-pressed={picked}
+                  disabled={
+                    !picked && (!eligible(x, h) || suggested.length >= 12)
+                  }
+                  onClick={() =>
+                    suggest(
+                      picked
+                        ? suggested.filter((n) => n !== x.name)
+                        : [...suggested, x.name],
+                    )
+                  }
+                >
+                  {picked
+                    ? "− Remove from suggestions"
+                    : !eligible(x, h)
+                      ? "Unavailable for " + h
+                      : suggested.length >= 12
+                        ? "Suggestions full"
+                        : "☆ Add to suggestions"}
                 </button>
                 <button
                   className="quick"
