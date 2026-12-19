@@ -1,3 +1,4 @@
+import pools from "./hero-pools.json";
 import { Account, useProgress, suggestionKeys } from "./cloud";
 import React, { useState as state } from "react";
 import { createRoot } from "react-dom/client";
@@ -122,7 +123,27 @@ function ItemDetails({ name }) {
 const byName = Object.fromEntries(data.map((x) => [x.name, x]));
 const money = (n) => (n ? n.toLocaleString("en-US") + " g" : "—");
 const eligible = (x, h) =>
-  !x.direct || x.direct.includes(h) || x.auto.includes(h);
+  pools[h].antiques.includes(x.name) || pools[h].normal.includes(x.name);
+const matchesTab = (x, h, tab) =>
+  eligible(x, h) &&
+  (tab === "All items" ||
+    (tab === "Antiques"
+      ? x.kind === "Final"
+      : x.kind === "Normal" || x.kind === "Event"));
+const poolHeroes = (x) => heroes.filter((h) => eligible(x, h));
+const components = Object.fromEntries(
+  heroes.map((h) => {
+    const names = new Set();
+    function walk(x) {
+      if (!x || names.has(x.name)) return;
+      names.add(x.name);
+      for (const raw of x.r.split(/ \+ |\//))
+        walk(byName[raw.replace(/ ×\d+$/, "")]);
+    }
+    data.filter((x) => eligible(x, h)).forEach(walk);
+    return [h, names];
+  }),
+);
 const heroIcon = (h) =>
   ({ "Bex & Bogg": "bex", Timbersaw: "shredder", Windranger: "windrunner" })[
     h
@@ -241,9 +262,13 @@ const treeStyle = `
 @media(max-width:500px){.treeNode{font-size:11px}.treeRoot{font-size:17px}}
 `;
 const baseName = (s) => s.replace(/ ×\d+$/, "");
-const upgrades = (name) =>
-  data.filter((y) => y.r.split(/ \+ |\//).some((c) => baseName(c) === name));
-function Preview({ anchor, close, hold, leave, select }) {
+const upgrades = (name, h) =>
+  data.filter(
+    (y) =>
+      components[h].has(y.name) &&
+      y.r.split(/ \+ |\//).some((c) => baseName(c) === name),
+  );
+function Preview({ anchor, close, hold, leave, select, h }) {
   const [route, setRoute] = state(0);
   const panel = React.useRef(null);
   const name = anchor.name,
@@ -257,7 +282,7 @@ function Preview({ anchor, close, hold, leave, select }) {
     .map((r) => r.trim())
     .filter(Boolean);
   const parts = (routes[route] || "").split(" + ").filter(Boolean);
-  const parents = upgrades(name).map((y) => y.name);
+  const parents = upgrades(name, h).map((y) => y.name);
   React.useLayoutEffect(() => {
     const box = panel.current,
       rect = anchor.el.getBoundingClientRect();
@@ -418,7 +443,7 @@ function Preview({ anchor, close, hold, leave, select }) {
     </div>
   );
 }
-function usePreview(select) {
+function usePreview(select, h) {
   const [anchor, setAnchor] = state(null);
   const timer = React.useRef(),
     pressed = React.useRef(null);
@@ -491,7 +516,7 @@ function usePreview(select) {
         {anchor && (
           <Preview
             key={anchor.name}
-            {...{ anchor, close, leave, hold, select }}
+            {...{ anchor, close, leave, hold, select, h }}
           />
         )}
       </>
@@ -500,7 +525,6 @@ function usePreview(select) {
 }
 
 function App({ user }) {
-  const { bind, showTree, preview } = usePreview(open);
   const [group, setGroup] = state("All heroes");
   const { wins, plans, warning, bar, ready, busy, change } = useProgress(user);
   function toggle(a) {
@@ -532,6 +556,7 @@ function App({ user }) {
     [q, search] = state(""),
     [f, filter] = state(""),
     [tab, category] = state("Antiques");
+  const { bind, showTree, preview } = usePreview(open, h);
   const plan = plans[h] || [],
     included = plan.includes(x.name);
   const keys = suggestionKeys(h);
@@ -553,8 +578,7 @@ function App({ user }) {
     hero(n);
     search("");
     filter("");
-    category("Antiques");
-    if (!eligible(x, n) || !x.direct) item(byName["Apex"]);
+    if (!matchesTab(x, n, tab)) item(data.find((y) => matchesTab(y, n, tab)));
   }
   function open(y) {
     item(y);
@@ -572,8 +596,7 @@ function App({ user }) {
   }, [x]);
   const shown = data.filter(
     (y) =>
-      (tab === "All items" ||
-        (eligible(y, h) && (tab === "Antiques" ? y.direct : !y.direct))) &&
+      matchesTab(y, h, tab) &&
       (y.name + " " + y.r).toLowerCase().includes(q.toLowerCase().trim()),
   );
   if (order !== "default")
@@ -592,12 +615,14 @@ function App({ user }) {
         a.toLowerCase().includes(f.trim().toLowerCase()),
     )
     .sort();
-  const next = upgrades(x.name);
+  const next = upgrades(x.name, h);
   const status = (y) =>
     y.auto?.includes(h)
       ? "Auto-combine only"
       : !eligible(y, h)
-        ? "Unavailable"
+        ? components[h].has(y.name)
+          ? "Recipe component"
+          : "Outside hero pool"
         : y.kind;
   return (
     <>
@@ -730,6 +755,8 @@ function App({ user }) {
                     aria-pressed={a === tab}
                     onClick={() => {
                       category(a);
+                      if (!matchesTab(x, h, a))
+                        item(data.find((y) => matchesTab(y, h, a)));
                       search("");
                     }}
                   >
@@ -746,12 +773,7 @@ function App({ user }) {
               />
               <div className="sortbar">
                 <small>
-                  {shown.length} RESULTS　 /　{" "}
-                  {tab === "Antiques"
-                    ? "ELIGIBLE FOR " + h.toUpperCase()
-                    : tab === "All items"
-                      ? "UNFILTERED"
-                      : "GENERAL CATALOG"}
+                  {shown.length} RESULTS　 /　 {h.toUpperCase()}
                 </small>
                 <label>
                   Sort by{" "}
@@ -781,7 +803,10 @@ function App({ user }) {
                     <div>
                       {y.name} {plan.includes(y.name) && "✓"}{" "}
                       {suggested.includes(y.name) && (
-                        <span title="Suggested item" style={{ color: "#ffd16b" }}>
+                        <span
+                          title="Suggested item"
+                          style={{ color: "#ffd16b" }}
+                        >
                           ★
                         </span>
                       )}
@@ -791,7 +816,7 @@ function App({ user }) {
                   </button>
                 ))}
                 {!shown.length &&
-                  "No matches. Try All items or clear your search."}
+                  "No matches in this hero’s pool. Try clearing your search."}
               </div>
             </section>
             <aside>
@@ -805,7 +830,8 @@ function App({ user }) {
                   >
                     <div className="line">
                       <small>
-                        {isSuggested ? "ITEM SUGGESTIONS" : "MY BUILD"}{"　"}
+                        {isSuggested ? "ITEM SUGGESTIONS" : "MY BUILD"}
+                        {"　"}
                         {list.length} / {limit}
                       </small>
                       <b>
@@ -844,6 +870,7 @@ function App({ user }) {
                               onClick={() => item(byName[n])}
                             >
                               {i + 1}. {n}
+                              {!eligible(byName[n], h) && " · Outside pool"}
                             </button>
                             {isSuggested && (
                               <button
@@ -1041,32 +1068,31 @@ function App({ user }) {
                     ))}
                   </>
                 )}
-                {x.direct &&
-                  [
-                    ["Eligible heroes", x.direct],
-                    ["Auto-combine only", x.auto],
-                  ].map(
-                    ([label, list]) =>
-                      list.length > 0 && (
-                        <div key={label}>
-                          <h3>
-                            {label} · {list.length}
-                          </h3>
-                          {list.length === 31
-                            ? "All 31 heroes"
-                            : list.map((a) => (
-                                <button
-                                  className="chip"
-                                  key={a}
-                                  aria-pressed={a === h}
-                                  onClick={() => choose(a)}
-                                >
-                                  {a}
-                                </button>
-                              ))}
-                        </div>
-                      ),
-                  )}
+                {[
+                  ["Eligible heroes", poolHeroes(x)],
+                  ["Auto-combine only", x.auto || []],
+                ].map(
+                  ([label, list]) =>
+                    list.length > 0 && (
+                      <div key={label}>
+                        <h3>
+                          {label} · {list.length}
+                        </h3>
+                        {list.length === 31
+                          ? "All 31 heroes"
+                          : list.map((a) => (
+                              <button
+                                className="chip"
+                                key={a}
+                                aria-pressed={a === h}
+                                onClick={() => choose(a)}
+                              >
+                                {a}
+                              </button>
+                            ))}
+                      </div>
+                    ),
+                )}
               </article>
               <p>
                 Totals use recipe prices before discounts. Each hero’s build is
