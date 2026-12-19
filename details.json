@@ -1849,5 +1849,118 @@
       "name": "Passive · Unwavering",
       "text": "Maximum health is capped at 1,800."
     }
+  },
+  "Drum of Endurance": {
+    "summary": "Help nearby allies move and attack faster.",
+    "stats": {
+      "Strength": "+8"
+    },
+    "passive": {
+      "name": "Passive · Swiftness Aura",
+      "text": "Allies within 1,200 units gain 15 movement speed and 2.5 health regen."
+    },
+    "active": {
+      "name": "Active · Endurance",
+      "text": "Grant nearby allies 35 attack speed and 13% movement speed for 6s.",
+      "target": "No target"
+    },
+    "costs": {
+      "Cooldown": "45s"
+    }
+  },
+  "Broom Handle": {
+    "summary": "Extend melee reach while improving damage and armor.",
+    "stats": {
+      "Melee attack range": "+50",
+      "Attack damage": "+8",
+      "Armor": "+4"
+    }
+  },
+  "Buckler": {
+    "summary": "Protect nearby allies from physical attacks.",
+    "stats": {
+      "Armor": "+2"
+    },
+    "passive": {
+      "name": "Passive · Buckler Aura",
+      "text": "Allies within 1,200 units gain 1 armor."
+    }
+  },
+  "Headdress": {
+    "summary": "Help teammates recover between encounters.",
+    "stats": {
+      "Health regen": "+0.5"
+    },
+    "passive": {
+      "name": "Passive · Regeneration Aura",
+      "text": "Allies within 1,200 units gain 2 health regen."
+    }
+  },
+  "Oblivion Staff": {
+    "summary": "Attack faster and regenerate mana.",
+    "stats": {
+      "Intelligence": "+10",
+      "Attack speed": "+35",
+      "Mana regen": "+1.25"
+    }
+  },
+  "Pavise": {
+    "summary": "Protect an ally from physical damage.",
+    "stats": {
+      "Health": "+175",
+      "Mana": "+175",
+      "Armor": "+3"
+    },
+    "active": {
+      "name": "Active · Protect",
+      "text": "Give an ally a 250 physical damage barrier for up to 7s.",
+      "target": "Unit target"
+    },
+    "costs": {
+      "Cooldown": "16s",
+      "Mana": "60"
+    }
+  },
+  "Perseverance": {
+    "summary": "Restore health and mana over time.",
+    "stats": {
+      "Health regen": "+5.5",
+      "Mana regen": "+2.25"
+    }
+  },
+  "Ring of Basilius": {
+    "summary": "Support nearby spellcasters.",
+    "stats": {
+      "Mana regen": "+0.25"
+    },
+    "passive": {
+      "name": "Passive · Basilius Aura",
+      "text": "Allies within 1,200 units gain 1 mana regen."
+    }
+  },
+  "Soul Booster": {
+    "summary": "Expand both health and mana reserves.",
+    "stats": {
+      "Health": "+425",
+      "Mana": "+425"
+    }
+  },
+  "Specialist's Array": {
+    "summary": "Spread ranged damage to additional enemies.",
+    "stats": {
+      "Agility": "+15",
+      "Attack damage": "+20"
+    },
+    "passive": {
+      "name": "Passive · Multi-shot",
+      "text": "Ranged attacks have a 30% chance to fire at two additional targets."
+    }
+  },
+  "Vampire Fangs": {
+    "summary": "Restore health with attacks and spells.",
+    "stats": {
+      "Lifesteal": "+12%",
+      "Spell lifesteal": "+8%"
+    }
   }
 }

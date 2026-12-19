@@ -1542,6 +1542,83 @@
       "r": "",
       "icon": "unwavering_condition",
       "kind": "Event"
+    },
+    {
+      "name": "Drum of Endurance",
+      "kind": "Normal",
+      "p": 1625,
+      "r": "Headdress + Belt of Strength + Wind Lace + Scroll 525",
+      "icon": "ancient_janggo"
+    },
+    {
+      "name": "Broom Handle",
+      "kind": "Normal",
+      "p": 600,
+      "r": "Ring of Protection + Quelling Blade + Scroll 325",
+      "icon": "broom_handle"
+    },
+    {
+      "name": "Buckler",
+      "kind": "Normal",
+      "p": 425,
+      "r": "Ring of Protection + Scroll 250",
+      "icon": "buckler"
+    },
+    {
+      "name": "Headdress",
+      "kind": "Normal",
+      "p": 425,
+      "r": "Ring of Regen + Scroll 250",
+      "icon": "headdress"
+    },
+    {
+      "name": "Oblivion Staff",
+      "kind": "Normal",
+      "p": 1625,
+      "r": "Blitz Knuckles + Robe of the Magi + Sage's Mask",
+      "icon": "oblivion_staff"
+    },
+    {
+      "name": "Pavise",
+      "kind": "Normal",
+      "p": 1250,
+      "r": "Wizard Hat + Fluffy Hat + Ring of Protection + Scroll 575",
+      "icon": "pavise"
+    },
+    {
+      "name": "Perseverance",
+      "kind": "Normal",
+      "p": 1400,
+      "r": "Ring of Health + Void Stone",
+      "icon": "pers"
+    },
+    {
+      "name": "Ring of Basilius",
+      "kind": "Normal",
+      "p": 425,
+      "r": "Sage's Mask + Scroll 250",
+      "icon": "ring_of_basilius"
+    },
+    {
+      "name": "Soul Booster",
+      "kind": "Normal",
+      "p": 3000,
+      "r": "Point Booster + Vitality Booster + Energy Booster",
+      "icon": "soul_booster"
+    },
+    {
+      "name": "Specialist's Array",
+      "kind": "Normal",
+      "p": 2550,
+      "r": "Blade of Alacrity + Broadsword + Scroll 550",
+      "icon": "specialists_array"
+    },
+    {
+      "name": "Vampire Fangs",
+      "kind": "Normal",
+      "p": 1850,
+      "r": "Morbid Mask + Voodoo Mask + Scroll 300",
+      "icon": "vampire_fangs"
     }
   ]
 }

@@ -1,3 +1,4 @@
+import { expectedItems } from "./expected.mjs";
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
 import catalog from "./catalog.json" with { type: "json" };
@@ -5,6 +6,8 @@ const browser = await chromium.launch({
   executablePath: process.env.CHROME_PATH || "/usr/bin/chromium",
   args: ["--no-sandbox"],
 });
+import pools from "./hero-pools.json" with { type: "json" };
+const visible = expectedItems("Crystal Maiden");
 const page = await browser.newPage();
 await page.route("https://**", (r) => r.abort());
 await page.goto("http://127.0.0.1:4173/");
@@ -34,7 +37,7 @@ for (const tab of ["Antiques", "Normal & event", "All items"]) {
     }
   }
 }
-for (const [i, x] of catalog.data.entries()) {
+for (const [i, x] of visible.entries()) {
   await page
     .locator(".row")
     .nth(i)
@@ -62,5 +65,5 @@ assert.equal(
   await page.evaluate(() => document.documentElement.scrollWidth),
   375,
 );
-console.log("All sorts and 118 detail panels passed");
+console.log("All sorts and visible detail panels passed");
 await browser.close();

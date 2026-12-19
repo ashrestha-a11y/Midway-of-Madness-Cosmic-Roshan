@@ -62,6 +62,7 @@ await p.reload();
 await p.locator(".workspace:not([inert])").waitFor();
 assert.equal(await p.locator(".quick").getAttribute("aria-pressed"), "false");
 assert.equal(await p.locator(".slots button").count(), 1);
+await p.getByText("All items", { exact: true }).click();
 for (let i = 0; i < 12; i++) {
   await p.locator(".row").nth(i).click();
   await p.locator(".suggest").click();

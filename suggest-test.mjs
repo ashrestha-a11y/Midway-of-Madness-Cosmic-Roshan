@@ -10,6 +10,7 @@ p.setDefaultTimeout(3000);
 await p.route("https://**", (r) => r.abort());
 await p.goto("http://127.0.0.1:4173/");
 const slots = p.locator('article[aria-label="Item Suggestions"] .slots button');
+await p.getByText("All items", { exact: true }).click();
 for (let i = 0; i < 12; i++) {
   await p.locator(".row").nth(i).click();
   await p.locator(".suggest").click();

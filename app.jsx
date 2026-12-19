@@ -122,13 +122,14 @@ function ItemDetails({ name }) {
 
 const byName = Object.fromEntries(data.map((x) => [x.name, x]));
 const money = (n) => (n ? n.toLocaleString("en-US") + " g" : "—");
-const eligible = (x, h) =>
+const direct = (x, h) =>
   pools[h].antiques.includes(x.name) || pools[h].normal.includes(x.name);
+const eligible = (x, h) => components[h].has(x.name);
 const matchesTab = (x, h, tab) =>
   eligible(x, h) &&
   (tab === "All items" ||
     (tab === "Antiques"
-      ? x.kind === "Final"
+      ? x.kind === "Final" || x.kind === "Upgrade"
       : x.kind === "Normal" || x.kind === "Event"));
 const poolHeroes = (x) => heroes.filter((h) => eligible(x, h));
 const components = Object.fromEntries(
@@ -140,7 +141,7 @@ const components = Object.fromEntries(
       for (const raw of x.r.split(/ \+ |\//))
         walk(byName[raw.replace(/ ×\d+$/, "")]);
     }
-    data.filter((x) => eligible(x, h)).forEach(walk);
+    data.filter((x) => direct(x, h)).forEach(walk);
     return [h, names];
   }),
 );
@@ -617,13 +618,11 @@ function App({ user }) {
     .sort();
   const next = upgrades(x.name, h);
   const status = (y) =>
-    y.auto?.includes(h)
-      ? "Auto-combine only"
-      : !eligible(y, h)
-        ? components[h].has(y.name)
-          ? "Recipe component"
-          : "Outside hero pool"
-        : y.kind;
+    direct(y, h)
+      ? y.kind
+      : eligible(y, h)
+        ? "Recipe component"
+        : "Outside hero pool";
   return (
     <>
       {bar}
@@ -1068,10 +1067,7 @@ function App({ user }) {
                     ))}
                   </>
                 )}
-                {[
-                  ["Eligible heroes", poolHeroes(x)],
-                  ["Auto-combine only", x.auto || []],
-                ].map(
+                {[["Eligible heroes", poolHeroes(x)]].map(
                   ([label, list]) =>
                     list.length > 0 && (
                       <div key={label}>
