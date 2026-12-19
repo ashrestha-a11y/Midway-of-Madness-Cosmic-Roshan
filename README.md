@@ -30,3 +30,6 @@ Click the circle beside any hero in the planner to toggle a Puppet King win with
 
 ## Item details
 The panel uses base values and condensed English gameplay descriptions. Sources include https://dota2-midway.vercel.app/data/items_and_recipes.json and https://midwaymadness.org/antiques. Arcane Blink includes the derived Intelligence bonuses from the provided reference screenshot. Other items show direct bonuses. In-run upgrades, augments and hero modifiers can change actual numbers. Unknown costs sort last in both price orders. Use node sort-test.mjs against the guest preview for sorting and panel tests.
+
+## Recipe tree
+Hover an item, focus it with the keyboard or tap Recipe tree beside the selected item. Click a linked item to open its details. Switch between alternate routes and press Escape to dismiss. Upgrade links reflect the full catalog. Run node tree-test.mjs with the same settings as the guest tests.

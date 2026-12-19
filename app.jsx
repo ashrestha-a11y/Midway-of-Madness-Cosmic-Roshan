@@ -152,7 +152,266 @@ function Pic({ x, h }) {
     </span>
   );
 }
+const treeStyle = `
+.recipeTree{position:fixed;z-index:9999;width:min(384px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:auto;overscroll-behavior:contain;border:1px solid #9f8555;border-radius:13px;background:linear-gradient(150deg,#1b2a32,#0a1217 75%);box-shadow:0 14px 46px #000b;padding:28px 10px 10px;color:#e6efeb;text-align:center}
+.recipeTree .closeTree{position:absolute;right:5px;top:4px;color:#c9d7d7;font-size:20px;padding:2px 9px}
+.recipeTree small{display:block;color:#eaca90;margin:2px 0 7px}
+.treeLine{display:flex;justify-content:center;align-items:flex-start;gap:3px}
+.treeNode{display:flex;overflow:hidden;flex-direction:column;align-items:center;gap:4px;flex:1;min-width:0;max-width:110px;padding:4px 1px;font:500 12px/1.2 system-ui;overflow-wrap:anywhere;text-align:center}
+.treeNode .pic{width:min(48px,100%);height:auto;aspect-ratio:1.37;border:1px solid #88734c}
+.recipeTree button.treeNode:hover,.recipeTree button.treeNode:focus-visible{background:#334843;color:#a1f6d9}
+.treeLink{display:block;width:100%;height:20px}
+.treeRoot{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px;background:#21343b;border:1px solid #91794e;border-radius:9px;text-align:left;font:20px Georgia}
+.treeRoot .pic{width:65px;height:48px;box-shadow:0 0 13px #eab45b44;border:1px solid #edc379}
+.treeRoot b{display:block;margin:3px 0 0}
+.recipeTree .muted{color:#9aafb4;font-size:12px;margin:4px 0 10px}
+.treeRoutes{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:8px}
+.treeRoutes button{padding:4px 8px;font-size:12px}
+.treeOpen{color:#9fe5d2;font-size:12px;padding:5px;border:1px solid #41625e;margin-left:auto;flex:none}
+.recipeTree img,[data-tree] img{-webkit-touch-callout:none;user-select:none}
+@media(max-width:500px){.treeNode{font-size:11px}.treeRoot{font-size:17px}}
+`;
+const baseName = (s) => s.replace(/ ×\d+$/, "");
+const upgrades = (name) =>
+  data.filter((y) => y.r.split(/ \+ |\//).some((c) => baseName(c) === name));
+function Preview({ anchor, close, hold, leave, select }) {
+  const [route, setRoute] = state(0);
+  const panel = React.useRef(null);
+  const name = anchor.name,
+    root = byName[name] || { name, icon: ingredients[name] };
+  const routes = (root.r || "").split("/").map(r => r.trim()).filter(Boolean);
+  const parts = (routes[route] || "").split(" + ").filter(Boolean);
+  const parents = upgrades(name).map((y) => y.name);
+  React.useLayoutEffect(() => {
+    const box = panel.current,
+      rect = anchor.el.getBoundingClientRect();
+    function place() {
+      const w = box.offsetWidth,
+        h = box.offsetHeight;
+      const left =
+        rect.right + w + 18 < innerWidth
+          ? rect.right + 8
+          : rect.left > w + 18
+            ? rect.left - w - 8
+            : (innerWidth - w) / 2;
+      box.style.left = Math.max(10, left) + "px";
+      box.style.top =
+        Math.max(
+          10,
+          Math.min(innerHeight - h - 10, rect.top + (rect.height - h) / 2),
+        ) + "px";
+    }
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(box);
+    const outside = (e) => {
+      if (!box.contains(e.target) && !anchor.el.contains(e.target)) close();
+    };
+    const escape = (e) => {
+      if (e.key === "Escape") close();
+    };
+    document.addEventListener("pointerdown", outside, true);
+    document.addEventListener("focusin", outside, true);
+    document.addEventListener("scroll", outside, true);
+    window.addEventListener("resize", close);
+    document.addEventListener("keydown", escape);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("pointerdown", outside, true);
+      document.removeEventListener("focusin", outside, true);
+      document.removeEventListener("scroll", outside, true);
+      window.removeEventListener("resize", close);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [anchor]);
+  function links(count, up) {
+    return (
+      <svg
+        aria-hidden="true"
+        className="treeLink"
+        viewBox="0 0 100 20"
+        preserveAspectRatio="none"
+      >
+        {Array.from({ length: count }, (_, i) => (
+          <line
+            key={i}
+            x1="50"
+            y1={up ? 20 : 0}
+            x2={50 + (i - (count - 1) / 2) * Math.min(100 / count, 31)}
+            y2={up ? 0 : 20}
+            stroke="#b69455"
+            strokeWidth="1.2"
+            vectorEffect="non-scaling-stroke"
+          />
+        ))}
+      </svg>
+    );
+  }
+  function node(label, i) {
+    const n = baseName(label),
+      scroll = n.startsWith("Scroll "),
+      y = byName[n];
+    const obj = y || { name: n, icon: scroll ? "recipe" : ingredients[n] };
+    const body = (
+      <>
+        <Pic x={obj} />
+        <span>{scroll ? "Scroll · " + money(+n.slice(7)) : label}</span>
+      </>
+    );
+    return y ? (
+      <button
+        className="treeNode"
+        key={i}
+        onClick={() => {
+          close();
+          select(y);
+        }}
+      >
+        {body}
+      </button>
+    ) : (
+      <div key={i} className="treeNode">
+        {body}
+      </div>
+    );
+  }
+  return (
+    <div
+      ref={panel}
+      id="item-preview"
+      role="region"
+      aria-label={name + " recipe preview"}
+      className="recipeTree"
+      onPointerEnter={hold}
+      onPointerLeave={(e) => {
+        if (e.pointerType === "mouse") leave();
+      }}
+    >
+      <button
+        aria-label="Close recipe preview"
+        className="closeTree"
+        onClick={close}
+      >
+        ×
+      </button>
+      {parents.length > 0 && (
+        <>
+          <div className="treeLine">{parents.map(node)}</div>
+          {links(parents.length, true)}
+        </>
+      )}
+      <div className="treeRoot">
+        <Pic x={root} />
+        <div>
+          {name}
+          {root.p > 0 && <b>{money(root.p)}</b>}
+        </div>
+      </div>
+      {routes.length > 1 && (
+        <div className="treeRoutes">
+          {routes.map((r, i) => (
+            <button
+              key={r}
+              aria-pressed={route === i}
+              onClick={() => setRoute(i)}
+            >
+              Route {i + 1}
+            </button>
+          ))}
+        </div>
+      )}
+      {parts.length > 0 && (
+        <>
+          {links(parts.length, false)}
+          <div className="treeLine">{parts.map(node)}</div>
+        </>
+      )}
+    </div>
+  );
+}
+function usePreview(select) {
+  const [anchor, setAnchor] = state(null);
+  const timer = React.useRef(),
+    pressed = React.useRef(null);
+  function hold() {
+    clearTimeout(timer.current);
+  }
+  function close() {
+    hold();
+    setAnchor(null);
+  }
+  function leave() {
+    hold();
+    timer.current = setTimeout(close, 230);
+  }
+  React.useEffect(() => () => hold(), []);
+  function bind(name) {
+    const show = (el, ms) => {
+      if(anchor && anchor.el !== el) setAnchor(null);
+      hold();
+      timer.current = setTimeout(() => {
+        if (el.isConnected) setAnchor({ el, name });
+      }, ms);
+    };
+    return {
+      "data-tree": name,
+      "aria-describedby": anchor?.name === name ? "item-preview" : undefined,
+      onPointerEnter: (e) => {
+        if (e.pointerType === "mouse") show(e.currentTarget, 235);
+      },
+      onPointerLeave: (e) => {
+        if (e.pointerType === "mouse") leave();
+      },
+      onFocus: (e) => {
+        if (e.currentTarget.matches(":focus-visible")) show(e.currentTarget, 0);
+      },
+      onPointerDown: (e) => {
+        pressed.current = null;
+        hold();
+        if (e.pointerType === "touch") {
+          const el = e.currentTarget;
+          timer.current = setTimeout(() => {
+            pressed.current = el;
+            setAnchor({ el, name });
+          }, 440);
+        }
+      },
+      onPointerCancel: hold,
+      onPointerUp: hold,
+      onContextMenu: (e) => {
+        if (pressed.current) e.preventDefault();
+      },
+      onClickCapture: (e) => {
+        if (pressed.current === e.currentTarget) {
+          pressed.current = null;
+          e.preventDefault();
+          e.stopPropagation();
+        } else close();
+      },
+    };
+  }
+  return {
+    bind,
+    showTree: (el, name) => {
+      hold();
+      setAnchor({ el, name });
+    },
+    preview: (
+      <>
+        <style>{treeStyle}</style>
+        {anchor && (
+          <Preview
+            key={anchor.name}
+            {...{ anchor, close, leave, hold, select }}
+          />
+        )}
+      </>
+    ),
+  };
+}
+
 function App({ user }) {
+  const { bind, showTree, preview } = usePreview(open);
   const [group, setGroup] = state("All heroes");
   const { wins, plans, warning, bar, ready, busy, change } = useProgress(user);
   function toggle(a) {
@@ -233,9 +492,7 @@ function App({ user }) {
         a.toLowerCase().includes(f.trim().toLowerCase()),
     )
     .sort();
-  const next = data.filter((y) =>
-    y.r.split(/ \+ |\//).some((c) => c.replace(" ×2", "") === x.name),
-  );
+  const next = upgrades(x.name);
   const status = (y) =>
     y.auto?.includes(h)
       ? "Auto-combine only"
@@ -415,6 +672,7 @@ function App({ user }) {
                 {shown.map((y) => (
                   <button
                     className="row"
+                    {...bind(y.name)}
                     key={y.name}
                     aria-pressed={x === y}
                     onClick={() => open(y)}
@@ -445,7 +703,7 @@ function App({ user }) {
                     plan[i] ? (
                       <button
                         key={plan[i]}
-                        title={plan[i]}
+                        {...bind(plan[i])}
                         aria-label={plan[i]}
                         onClick={() => item(byName[plan[i]])}
                       >
@@ -461,7 +719,7 @@ function App({ user }) {
                     <summary>Build order & removal</summary>
                     {plan.map((n, i) => (
                       <div className="line" key={n}>
-                        <button onClick={() => item(byName[n])}>
+                        <button {...bind(n)} onClick={() => item(byName[n])}>
                           {i + 1}. {n}
                         </button>
                         <button
@@ -485,6 +743,13 @@ function App({ user }) {
                 <div className="title">
                   <Pic key={x.name} x={x} />
                   <h2>{x.name}</h2>
+                  <button
+                    className="treeOpen"
+                    {...bind(x.name)}
+                    onClick={(e) => showTree(e.currentTarget, x.name)}
+                  >
+                    Recipe tree
+                  </button>
                 </div>
                 <button
                   className="add"
@@ -533,6 +798,7 @@ function App({ user }) {
                           <button
                             key={c}
                             className="part"
+                            {...bind(y.name)}
                             onClick={() => item(y)}
                           >
                             <Pic x={y} />
@@ -540,7 +806,13 @@ function App({ user }) {
                             <b>{money(y.p)} ›</b>
                           </button>
                         ) : (
-                          <div key={c} className="part">
+                          <div
+                            key={c}
+                            className="part"
+                            {...(c.startsWith("Scroll ")
+                              ? {}
+                              : { ...bind(baseName(c)), tabIndex: 0 })}
+                          >
                             {c.startsWith("Scroll ") ? (
                               <>
                                 <Pic
@@ -576,11 +848,12 @@ function App({ user }) {
                 )}
                 {next.length > 0 && (
                   <>
-                    <h3>Builds into</h3>
+                    <h3>Upgrades</h3>
                     {next.map((y) => (
                       <button
                         key={y.name}
                         className="chip"
+                        {...bind(y.name)}
                         onClick={() => item(y)}
                       >
                         {y.name} ↗
@@ -621,6 +894,7 @@ function App({ user }) {
               </p>
             </aside>
           </main>
+          {preview}
         </div>
       )}
     </>

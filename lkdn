@@ -1,0 +1,344 @@
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'ICONS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'auth-test.mjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'catalog.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'cloud.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'details.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'icons-test.mjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'index.html', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'permissions.mjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'setup.sql', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'sort-test.mjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'style.css', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'sync-test.mjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'test.mjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'vercel.json', LF will be replaced by CRLF the next time Git touches it
+[1mdiff --git a/README.md b/README.md[m
+[1mindex 1a45046..6009b01 100644[m
+[1m--- a/README.md[m
+[1m+++ b/README.md[m
+[36m@@ -30,3 +30,6 @@[m [mClick the circle beside any hero in the planner to toggle a Puppet King win with[m
+ [m
+ ## Item details[m
+ The panel uses base values and condensed English gameplay descriptions. Sources include https://dota2-midway.vercel.app/data/items_and_recipes.json and https://midwaymadness.org/antiques. Arcane Blink includes the derived Intelligence bonuses from the provided reference screenshot. Other items show direct bonuses. In-run upgrades, augments and hero modifiers can change actual numbers. Unknown costs sort last in both price orders. Use node sort-test.mjs against the guest preview for sorting and panel tests.[m
+[32m+[m
+[32m+[m[32m## Recipe tree[m
+[32m+[m[32mHover an item, focus it with the keyboard or tap Recipe tree beside the selected item. Click a linked item to open its details. Switch between alternate routes and press Escape to dismiss. Upgrade links reflect the full catalog. Run node tree-test.mjs with the same settings as the guest tests.[m
+[1mdiff --git a/app.jsx b/app.jsx[m
+[1mindex 187a9ef..cbcb67e 100644[m
+[1m--- a/app.jsx[m
+[1m+++ b/app.jsx[m
+[36m@@ -152,7 +152,266 @@[m [mfunction Pic({ x, h }) {[m
+     </span>[m
+   );[m
+ }[m
+[32m+[m[32mconst treeStyle = `[m
+[32m+[m[32m.recipeTree{position:fixed;z-index:9999;width:min(384px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:auto;overscroll-behavior:contain;border:1px solid #9f8555;border-radius:13px;background:linear-gradient(150deg,#1b2a32,#0a1217 75%);box-shadow:0 14px 46px #000b;padding:28px 10px 10px;color:#e6efeb;text-align:center}[m
+[32m+[m[32m.recipeTree .closeTree{position:absolute;right:5px;top:4px;color:#c9d7d7;font-size:20px;padding:2px 9px}[m
+[32m+[m[32m.recipeTree small{display:block;color:#eaca90;margin:2px 0 7px}[m
+[32m+[m[32m.treeLine{display:flex;justify-content:center;align-items:flex-start;gap:3px}[m
+[32m+[m[32m.treeNode{display:flex;overflow:hidden;flex-direction:column;align-items:center;gap:4px;flex:1;min-width:0;max-width:110px;padding:4px 1px;font:500 12px/1.2 system-ui;overflow-wrap:anywhere;text-align:center}[m
+[32m+[m[32m.treeNode .pic{width:min(48px,100%);height:auto;aspect-ratio:1.37;border:1px solid #88734c}[m
+[32m+[m[32m.recipeTree button.treeNode:hover,.recipeTree button.treeNode:focus-visible{background:#334843;color:#a1f6d9}[m
+[32m+[m[32m.treeLink{display:block;width:100%;height:20px}[m
+[32m+[m[32m.treeRoot{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px;background:#21343b;border:1px solid #91794e;border-radius:9px;text-align:left;font:20px Georgia}[m
+[32m+[m[32m.treeRoot .pic{width:65px;height:48px;box-shadow:0 0 13px #eab45b44;border:1px solid #edc379}[m
+[32m+[m[32m.treeRoot b{display:block;margin:3px 0 0}[m
+[32m+[m[32m.recipeTree .muted{color:#9aafb4;font-size:12px;margin:4px 0 10px}[m
+[32m+[m[32m.treeRoutes{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:8px}[m
+[32m+[m[32m.treeRoutes button{padding:4px 8px;font-size:12px}[m
+[32m+[m[32m.treeOpen{color:#9fe5d2;font-size:12px;padding:5px;border:1px solid #41625e;margin-left:auto;flex:none}[m
+[32m+[m[32m.recipeTree img,[data-tree] img{-webkit-touch-callout:none;user-select:none}[m
+[32m+[m[32m@media(max-width:500px){.treeNode{font-size:11px}.treeRoot{font-size:17px}}[m
+[32m+[m[32m`;[m
+[32m+[m[32mconst baseName = (s) => s.replace(/ ×\d+$/, "");[m
+[32m+[m[32mconst upgrades = (name) =>[m
+[32m+[m[32m  data.filter((y) => y.r.split(/ \+ |\//).some((c) => baseName(c) === name));[m
+[32m+[m[32mfunction Preview({ anchor, close, hold, leave, select }) {[m
+[32m+[m[32m  const [route, setRoute] = state(0);[m
+[32m+[m[32m  const panel = React.useRef(null);[m
+[32m+[m[32m  const name = anchor.name,[m
+[32m+[m[32m    root = byName[name] || { name, icon: ingredients[name] };[m
+[32m+[m[32m  const routes = (root.r || "").split("/").map(r => r.trim()).filter(Boolean);[m
+[32m+[m[32m  const parts = (routes[route] || "").split(" + ").filter(Boolean);[m
+[32m+[m[32m  const parents = upgrades(name).map((y) => y.name);[m
+[32m+[m[32m  React.useLayoutEffect(() => {[m
+[32m+[m[32m    const box = panel.current,[m
+[32m+[m[32m      rect = anchor.el.getBoundingClientRect();[m
+[32m+[m[32m    function place() {[m
+[32m+[m[32m      const w = box.offsetWidth,[m
+[32m+[m[32m        h = box.offsetHeight;[m
+[32m+[m[32m      const left =[m
+[32m+[m[32m        rect.right + w + 18 < innerWidth[m
+[32m+[m[32m          ? rect.right + 8[m
+[32m+[m[32m          : rect.left > w + 18[m
+[32m+[m[32m            ? rect.left - w - 8[m
+[32m+[m[32m            : (innerWidth - w) / 2;[m
+[32m+[m[32m      box.style.left = Math.max(10, left) + "px";[m
+[32m+[m[32m      box.style.top =[m
+[32m+[m[32m        Math.max([m
+[32m+[m[32m          10,[m
+[32m+[m[32m          Math.min(innerHeight - h - 10, rect.top + (rect.height - h) / 2),[m
+[32m+[m[32m        ) + "px";[m
+[32m+[m[32m    }[m
+[32m+[m[32m    place();[m
+[32m+[m[32m    const observer = new ResizeObserver(place);[m
+[32m+[m[32m    observer.observe(box);[m
+[32m+[m[32m    const outside = (e) => {[m
+[32m+[m[32m      if (!box.contains(e.target) && !anchor.el.contains(e.target)) close();[m
+[32m+[m[32m    };[m
+[32m+[m[32m    const escape = (e) => {[m
+[32m+[m[32m      if (e.key === "Escape") close();[m
+[32m+[m[32m    };[m
+[32m+[m[32m    document.addEventListener("pointerdown", outside, true);[m
+[32m+[m[32m    document.addEventListener("focusin", outside, true);[m
+[32m+[m[32m    document.addEventListener("scroll", outside, true);[m
+[32m+[m[32m    window.addEventListener("resize", close);[m
+[32m+[m[32m    document.addEventListener("keydown", escape);[m
+[32m+[m[32m    return () => {[m
+[32m+[m[32m      observer.disconnect();[m
+[32m+[m[32m      document.removeEventListener("pointerdown", outside, true);[m
+[32m+[m[32m      document.removeEventListener("focusin", outside, true);[m
+[32m+[m[32m      document.removeEventListener("scroll", outside, true);[m
+[32m+[m[32m      window.removeEventListener("resize", close);[m
+[32m+[m[32m      document.removeEventListener("keydown", escape);[m
+[32m+[m[32m    };[m
+[32m+[m[32m  }, [anchor]);[m
+[32m+[m[32m  function links(count, up) {[m
+[32m+[m[32m    return ([m
+[32m+[m[32m      <svg[m
+[32m+[m[32m        aria-hidden="true"[m
+[32m+[m[32m        className="treeLink"[m
+[32m+[m[32m        viewBox="0 0 100 20"[m
+[32m+[m[32m        preserveAspectRatio="none"[m
+[32m+[m[32m      >[m
+[32m+[m[32m        {Array.from({ length: count }, (_, i) => ([m
+[32m+[m[32m          <line[m
+[32m+[m[32m            key={i}[m
+[32m+[m[32m            x1="50"[m
+[32m+[m[32m            y1={up ? 20 : 0}[m
+[32m+[m[32m            x2={50 + (i - (count - 1) / 2) * Math.min(100 / count, 31)}[m
+[32m+[m[32m            y2={up ? 0 : 20}[m
+[32m+[m[32m            stroke="#b69455"[m
+[32m+[m[32m            strokeWidth="1.2"[m
+[32m+[m[32m            vectorEffect="non-scaling-stroke"[m
+[32m+[m[32m          />[m
+[32m+[m[32m        ))}[m
+[32m+[m[32m      </svg>[m
+[32m+[m[32m    );[m
+[32m+[m[32m  }[m
+[32m+[m[32m  function node(label, i) {[m
+[32m+[m[32m    const n = baseName(label),[m
+[32m+[m[32m      scroll = n.startsWith("Scroll "),[m
+[32m+[m[32m      y = byName[n];[m
+[32m+[m[32m    const obj = y || { name: n, icon: scroll ? "recipe" : ingredients[n] };[m
+[32m+[m[32m    const body = ([m
+[32m+[m[32m      <>[m
+[32m+[m[32m        <Pic x={obj} />[m
+[32m+[m[32m        <span>{scroll ? "Scroll · " + money(+n.slice(7)) : label}</span>[m
+[32m+[m[32m      </>[m
+[32m+[m[32m    );[m
+[32m+[m[32m    return y ? ([m
+[32m+[m[32m      <button[m
+[32m+[m[32m        className="treeNode"[m
+[32m+[m[32m        key={i}[m
+[32m+[m[32m        onClick={() => {[m
+[32m+[m[32m          close();[m
+[32m+[m[32m          select(y);[m
+[32m+[m[32m        }}[m
+[32m+[m[32m      >[m
+[32m+[m[32m        {body}[m
+[32m+[m[32m      </button>[m
+[32m+[m[32m    ) : ([m
+[32m+[m[32m      <div key={i} className="treeNode">[m
+[32m+[m[32m        {body}[m
+[32m+[m[32m      </div>[m
+[32m+[m[32m    );[m
+[32m+[m[32m  }[m
+[32m+[m[32m  return ([m
+[32m+[m[32m    <div[m
+[32m+[m[32m      ref={panel}[m
+[32m+[m[32m      id="item-preview"[m
+[32m+[m[32m      role="region"[m
+[32m+[m[32m      aria-label={name + " recipe preview"}[m
+[32m+[m[32m      className="recipeTree"[m
+[32m+[m[32m      onPointerEnter={hold}[m
+[32m+[m[32m      onPointerLeave={(e) => {[m
+[32m+[m[32m        if (e.pointerType === "mouse") leave();[m
+[32m+[m[32m      }}[m
+[32m+[m[32m    >[m
+[32m+[m[32m      <button[m
+[32m+[m[32m        aria-label="Close recipe preview"[m
+[32m+[m[32m        className="closeTree"[m
+[32m+[m[32m        onClick={close}[m
+[32m+[m[32m      >[m
+[32m+[m[32m        ×[m
+[32m+[m[32m      </button>[m
+[32m+[m[32m      {parents.length > 0 && ([m
+[32m+[m[32m        <>[m
+[32m+[m[32m          <div className="treeLine">{parents.map(node)}</div>[m
+[32m+[m[32m          {links(parents.length, true)}[m
+[32m+[m[32m        </>[m
+[32m+[m[32m      )}[m
+[32m+[m[32m      <div className="treeRoot">[m
+[32m+[m[32m        <Pic x={root} />[m
+[32m+[m[32m        <div>[m
+[32m+[m[32m          {name}[m
+[32m+[m[32m          {root.p > 0 && <b>{money(root.p)}</b>}[m
+[32m+[m[32m        </div>[m
+[32m+[m[32m      </div>[m
+[32m+[m[32m      {routes.length > 1 && ([m
+[32m+[m[32m        <div className="treeRoutes">[m
+[32m+[m[32m          {routes.map((r, i) => ([m
+[32m+[m[32m            <button[m
+[32m+[m[32m              key={r}[m
+[32m+[m[32m              aria-pressed={route === i}[m
+[32m+[m[32m              onClick={() => setRoute(i)}[m
+[32m+[m[32m            >[m
+[32m+[m[32m              Route {i + 1}[m
+[32m+[m[32m            </button>[m
+[32m+[m[32m          ))}[m
+[32m+[m[32m        </div>[m
+[32m+[m[32m      )}[m
+[32m+[m[32m      {parts.length > 0 && ([m
+[32m+[m[32m        <>[m
+[32m+[m[32m          {links(parts.length, false)}[m
+[32m+[m[32m          <div className="treeLine">{parts.map(node)}</div>[m
+[32m+[m[32m        </>[m
+[32m+[m[32m      )}[m
+[32m+[m[32m    </div>[m
+[32m+[m[32m  );[m
+[32m+[m[32m}[m
+[32m+[m[32mfunction usePreview(select) {[m
+[32m+[m[32m  const [anchor, setAnchor] = state(null);[m
+[32m+[m[32m  const timer = React.useRef(),[m
+[32m+[m[32m    pressed = React.useRef(null);[m
+[32m+[m[32m  function hold() {[m
+[32m+[m[32m    clearTimeout(timer.current);[m
+[32m+[m[32m  }[m
+[32m+[m[32m  function close() {[m
+[32m+[m[32m    hold();[m
+[32m+[m[32m    setAnchor(null);[m
+[32m+[m[32m  }[m
+[32m+[m[32m  function leave() {[m
+[32m+[m[32m    hold();[m
+[32m+[m[32m    timer.current = setTimeout(close, 230);[m
+[32m+[m[32m  }[m
+[32m+[m[32m  React.useEffect(() => () => hold(), []);[m
+[32m+[m[32m  function bind(name) {[m
+[32m+[m[32m    const show = (el, ms) => {[m
+[32m+[m[32m      if(anchor && anchor.el !== el) setAnchor(null);[m
+[32m+[m[32m      hold();[m
+[32m+[m[32m      timer.current = setTimeout(() => {[m
+[32m+[m[32m        if (el.isConnected) setAnchor({ el, name });[m
+[32m+[m[32m      }, ms);[m
+[32m+[m[32m    };[m
+[32m+[m[32m    return {[m
+[32m+[m[32m      "data-tree": name,[m
+[32m+[m[32m      "aria-describedby": anchor?.name === name ? "item-preview" : undefined,[m
+[32m+[m[32m      onPointerEnter: (e) => {[m
+[32m+[m[32m        if (e.pointerType === "mouse") show(e.currentTarget, 235);[m
+[32m+[m[32m      },[m
+[32m+[m[32m      onPointerLeave: (e) => {[m
+[32m+[m[32m        if (e.pointerType === "mouse") leave();[m
+[32m+[m[32m      },[m
+[32m+[m[32m      onFocus: (e) => {[m
+[32m+[m[32m        if (e.currentTarget.matches(":focus-visible")) show(e.currentTarget, 0);[m
+[32m+[m[32m      },[m
+[32m+[m[32m      onPointerDown: (e) => {[m
+[32m+[m[32m        pressed.current = null;[m
+[32m+[m[32m        hold();[m
+[32m+[m[32m        if (e.pointerType === "touch") {[m
+[32m+[m[32m          const el = e.currentTarget;[m
+[32m+[m[32m          timer.current = setTimeout(() => {[m
+[32m+[m[32m            pressed.current = el;[m
+[32m+[m[32m            setAnchor({ el, name });[m
+[32m+[m[32m          }, 440);[m
+[32m+[m[32m        }[m
+[32m+[m[32m      },[m
+[32m+[m[32m      onPointerCancel: hold,[m
+[32m+[m[32m      onPointerUp: hold,[m
+[32m+[m[32m      onContextMenu: (e) => {[m
+[32m+[m[32m        if (pressed.current) e.preventDefault();[m
+[32m+[m[32m      },[m
+[32m+[m[32m      onClickCapture: (e) => {[m
+[32m+[m[32m        if (pressed.current === e.currentTarget) {[m
+[32m+[m[32m          pressed.current = null;[m
+[32m+[m[32m          e.preventDefault();[m
+[32m+[m[32m          e.stopPropagation();[m
+[32m+[m[32m        } else close();[m
+[32m+[m[32m      },[m
+[32m+[m[32m    };[m
+[32m+[m[32m  }[m
+[32m+[m[32m  return {[m
+[32m+[m[32m    bind,[m
+[32m+[m[32m    showTree: (el, name) => {[m
+[32m+[m[32m      hold();[m
+[32m+[m[32m      setAnchor({ el, name });[m
+[32m+[m[32m    },[m
+[32m+[m[32m    preview: ([m
+[32m+[m[32m      <>[m
+[32m+[m[32m        <style>{treeStyle}</style>[m
+[32m+[m[32m        {anchor && ([m
+[32m+[m[32m          <Preview[m
+[32m+[m[32m            key={anchor.name}[m
+[32m+[m[32m            {...{ anchor, close, leave, hold, select }}[m
+[32m+[m[32m          />[m
+[32m+[m[32m        )}[m
+[32m+[m[32m      </>[m
+[32m+[m[32m    ),[m
+[32m+[m[32m  };[m
+[32m+[m[32m}[m
+[32m+[m
+ function App({ user }) {[m
+[32m+[m[32m  const { bind, showTree, preview } = usePreview(open);[m
+   const [group, setGroup] = state("All heroes");[m
+   const { wins, plans, warning, bar, ready, busy, change } = useProgress(user);[m
+   function toggle(a) {[m
+[36m@@ -233,9 +492,7 @@[m [mfunction App({ user }) {[m
+         a.toLowerCase().includes(f.trim().toLowerCase()),[m
+     )[m
+     .sort();[m
+[31m-  const next = data.filter((y) =>[m
+[31m-    y.r.split(/ \+ |\//).some((c) => c.replace(" ×2", "") === x.name),[m
+[31m-  );[m
+[32m+[m[32m  const next = upgrades(x.name);[m
+   const status = (y) =>[m
+     y.auto?.includes(h)[m
+       ? "Auto-combine only"[m
+[36m@@ -415,6 +672,7 @@[m [mfunction App({ user }) {[m
+                 {shown.map((y) => ([m
+                   <button[m
+                     className="row"[m
+[32m+[m[32m                    {...bind(y.name)}[m
+                     key={y.name}[m
+                     aria-pressed={x === y}[m
+                     onClick={() => open(y)}[m
+[36m@@ -445,7 +703,7 @@[m [mfunction App({ user }) {[m
+                     plan[i] ? ([m
+                       <button[m
+                         key={plan[i]}[m
+[31m-                        title={plan[i]}[m
+[32m+[m[32m                        {...bind(plan[i])}[m
+                         aria-label={plan[i]}[m
+                         onClick={() => item(byName[plan[i]])}[m
+                       >[m
+[36m@@ -461,7 +719,7 @@[m [mfunction App({ user }) {[m
+                     <summary>Build order & removal</summary>[m
+                     {plan.map((n, i) => ([m
+                       <div className="line" key={n}>[m
+[31m-                        <button onClick={() => item(byName[n])}>[m
+[32m+[m[32m                        <button {...bind(n)} onClick={() => item(byName[n])}>[m
+                           {i + 1}. {n}[m
+                         </button>[m
+                         <button[m
+[36m@@ -485,6 +743,13 @@[m [mfunction App({ user }) {[m
+                 <div className="title">[m
+                   <Pic key={x.name} x={x} />[m
+                   <h2>{x.name}</h2>[m
+[32m+[m[32m                  <button[m
+[32m+[m[32m    
