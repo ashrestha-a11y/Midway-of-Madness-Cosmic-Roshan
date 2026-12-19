@@ -4,8 +4,8 @@
 2. Open the project's Connect dialog. Copy the Project URL and publishable key. Never use a secret or service_role key. Leave email login enabled.
 3. Import this folder into Vercel as a Vite project. Under Settings > Environment Variables add VITE_SUPABASE_URL (Project URL) and VITE_SUPABASE_PUBLISHABLE_KEY (publishable key) for Production. Deploy or redeploy after setting them. Use the same names in .env.local for development.
 4. In Supabase Authentication > URL Configuration set Site URL to your production address, e.g. https://your-app.vercel.app. Add that address with a trailing slash to Redirect URLs. Save. For local testing also allow http://localhost:5173/.
-5. Visit the deployed URL. Use Sign up and confirm your email if requested. Sign in with email and password on each browser. Existing users can choose Set password while signed in, or request a password link from the sign-in page. Wait for Cloud synced before closing. The default email service may restrict recipients or rate-limit requests. Configure custom SMTP for public use.
-6. Click Import local progress on the original browser and domain after signing in. Existing cloud builds take priority and wins merge. This is optional. Old localhost or HTML saves live on another origin. For the previous Vite planner use its eight-character code in Heroes > Transfer clears. No text file import.
+5. Visit the deployed URL. Use Sign up and confirm your email if requested. Sign in with email and password on each browser. Existing users can choose Set password while signed in, or request a password link from the sign-in page. The default email service may restrict recipients or rate-limit requests. Configure custom SMTP for public use.
+6. Guest saves stay in the browser. To transfer clears, use Heroes > Transfer clears before signing in and enter that code after signing in.
 
 Guest mode uses browser storage. Cloud mode reads on startup, on focus and every 15 seconds while visible. Each change saves immediately. Concurrent edits to the same hero's build use the last successful write. Sign out on shared devices. Cloud saves need connectivity. The transfer code only includes clears.
 
@@ -33,3 +33,6 @@ The panel uses base values and condensed English gameplay descriptions. Sources 
 
 ## Recipe tree
 Hover an item, focus it with the keyboard or tap Recipe tree beside the selected item. Click a linked item to open its details. Switch between alternate routes and press Escape to dismiss. Upgrade links reflect the full catalog. Run node tree-test.mjs with the same settings as the guest tests.
+
+## Item Suggestions
+Select an item and click Add to suggestions. Manage suggestions lets you copy a pick into My Build or remove it. Guest saves use browser storage. Cloud saves use two six-entry build rows per hero with keys suggested:1:Hero and suggested:2:Hero. Both are saved independently of the regular build. No schema change required.

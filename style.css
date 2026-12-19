@@ -379,7 +379,7 @@ nav .hint {
 }
 @media (min-width: 981px) {
   main {
-    height: calc(100dvh - 210px);
+    height: calc(100dvh - 168px);
     min-height: 440px;
   }
 }

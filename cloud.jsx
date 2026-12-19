@@ -86,7 +86,11 @@ export function Account({ children }) {
         if (error) throw error;
       }
     } catch (err) {
-      say(err.code === "over_email_send_rate_limit" ? "Email limit reached. For password-only signup, turn off Confirm email in Supabase. Existing users can sign in." : err.message);
+      say(
+        err.code === "over_email_send_rate_limit"
+          ? "Email limit reached. For password-only signup, turn off Confirm email in Supabase. Existing users can sign in."
+          : err.message,
+      );
     } finally {
       wait(false);
     }
@@ -97,7 +101,11 @@ export function Account({ children }) {
       const { error } = await db.auth.signOut({ scope: "local" });
       if (error) throw error;
     } catch (err) {
-      say(err.code === "over_email_send_rate_limit" ? "Email limit reached. For password-only signup, turn off Confirm email in Supabase. Existing users can sign in." : err.message);
+      say(
+        err.code === "over_email_send_rate_limit"
+          ? "Email limit reached. For password-only signup, turn off Confirm email in Supabase. Existing users can sign in."
+          : err.message,
+      );
     } finally {
       wait(false);
     }
@@ -257,6 +265,11 @@ export function Account({ children }) {
     </>
   );
 }
+// Keep suggestions in two six-slot build records per hero, written together.
+export function suggestionKeys(hero) {
+  return [1, 2].map((page) => "suggested:" + page + ":" + hero);
+}
+const buildKeys = heroes.flatMap((hero) => [hero, ...suggestionKeys(hero)]);
 const known = new Set(data.map((x) => x.name));
 function clean(list) {
   return Array.isArray(list)
@@ -277,7 +290,7 @@ export function useProgress(user) {
       builds = JSON.parse(localStorage.midway742 || "{}");
     return [
       heroes.filter((a) => list.includes(a)),
-      Object.fromEntries(heroes.map((h) => [h, clean(builds[h])])),
+      Object.fromEntries(buildKeys.map((h) => [h, clean(builds[h])])),
     ];
   }
   async function refresh() {
@@ -293,14 +306,19 @@ export function useProgress(user) {
       const list = [],
         builds = {};
       for (const row of data) {
-        if (!heroes.includes(row.hero)) continue;
-        if (row.kind === "clear" && row.value === true) list.push(row.hero);
+        if (!buildKeys.includes(row.hero)) continue;
+        if (
+          row.kind === "clear" &&
+          heroes.includes(row.hero) &&
+          row.value === true
+        )
+          list.push(row.hero);
         if (row.kind === "build") builds[row.hero] = clean(row.value);
       }
       setWins(list);
       save(builds);
       loaded(true);
-      say("Cloud synced");
+      say("");
     } catch {
       if (id === version.current) {
         loaded(false);
@@ -346,7 +364,7 @@ export function useProgress(user) {
     }
     if (!ready || writing.current) return;
     const rows = [];
-    for (const hero of heroes) {
+    for (const hero of buildKeys) {
       if (list.includes(hero) !== wins.includes(hero))
         rows.push({
           user_id: user.id,
@@ -368,13 +386,13 @@ export function useProgress(user) {
     version.current++;
     writing.current = true;
     wait(true);
-    say("Saving…");
+    say("");
     try {
       const { error } = await db.from("midway_progress").upsert(rows);
       if (error) throw error;
       setWins(list);
       save(builds);
-      say("Cloud synced");
+      say("");
     } catch {
       alert(
         "Cloud save could not be confirmed. Check your connection and refresh before retrying.",
@@ -385,34 +403,12 @@ export function useProgress(user) {
       wait(false);
     }
   }
-  function importGuest() {
-    if (
-      !confirm(
-        "Add this browser’s local clears and fill empty cloud builds? Existing cloud builds will be kept.",
-      )
-    )
-      return;
-    try {
-      const [list, builds] = local();
-      change([...new Set([...wins, ...list])], {
-        ...builds,
-        ...Object.fromEntries(
-          Object.entries(plans).filter(([, v]) => v.length),
-        ),
-      });
-    } catch {
-      alert("Could not read browser saves.");
-    }
-  }
-  const bar = user && (
-    <div className="account">
-      <span role="status">{status}</span>
-      <button disabled={busy} onClick={refresh}>
-        Refresh
-      </button>
-      <button disabled={!ready || busy} onClick={importGuest}>
-        Import local progress
-      </button>
+  const bar = user && status && (
+    <div
+      className="account"
+      role={ready || status.startsWith("Sync unavailable") ? "alert" : "status"}
+    >
+      {status}
     </div>
   );
   return { wins, plans, warning, bar, ready, busy, change };

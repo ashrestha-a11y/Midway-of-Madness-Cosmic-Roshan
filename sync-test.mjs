@@ -40,23 +40,40 @@ async function open() {
     });
   });
   await p.goto("http://127.0.0.1:4173/");
-  await p.getByText("Cloud synced").waitFor();
+  await p.locator(".workspace:not([inert])").waitFor();
+  assert.equal(
+    await p.getByText(/Cloud synced|Import local progress|^Refresh$/).count(),
+    0,
+  );
   return p;
 }
 const p = await open(),
   q = await open();
 await p.locator(".quick").click();
-await p.getByText("Cloud synced").waitFor();
+await p.locator(".workspace:not([inert])").waitFor();
 await p.locator(".add").click();
-await p.getByText("Cloud synced").waitFor();
+await p.locator(".workspace:not([inert])").waitFor();
 await q.evaluate(() => window.dispatchEvent(new Event("focus")));
 await q.locator(".slots button").waitFor();
 assert.equal(await q.locator(".quick").getAttribute("aria-pressed"), "true");
 await q.locator(".quick").click();
-await q.getByText("Cloud synced").waitFor();
+await q.locator(".workspace:not([inert])").waitFor();
 await p.reload();
-await p.getByText("Cloud synced").waitFor();
+await p.locator(".workspace:not([inert])").waitFor();
 assert.equal(await p.locator(".quick").getAttribute("aria-pressed"), "false");
 assert.equal(await p.locator(".slots button").count(), 1);
+for (let i = 0; i < 12; i++) {
+  await p.locator(".row").nth(i).click();
+  await p.locator(".suggest").click();
+  await p.locator(".workspace:not([inert])").waitFor();
+}
+await q.reload();
+await q.locator(".workspace:not([inert])").waitFor();
+assert.equal(
+  await q
+    .locator('article[aria-label="Item Suggestions"] .slots button')
+    .count(),
+  12,
+);
 console.log("Mock sync passed");
 await browser.close();
